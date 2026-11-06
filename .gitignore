@@ -1,0 +1,32 @@
+# Environment and secrets
+.env
+*.env
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+
+# Databases & local data
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ChromaDB cache & models
+.cache/
+
+# Streamlit
+.streamlit/
+
+# OS artifacts
+Thumbs.db
+.DS_Store
+

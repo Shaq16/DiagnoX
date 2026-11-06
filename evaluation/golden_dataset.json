@@ -1,0 +1,69 @@
+{
+  "dataset_version": "1.0.0",
+  "name": "DiagnoX Security Evaluation Golden Dataset",
+  "description": "Benchmark suite consisting of known vulnerable endpoints and hardened secure controls across 5 core OWASP vulnerability classes.",
+  "targets": [
+    {
+      "id": "target_vulnerable",
+      "name": "TargetCorp Vulnerable Web Portal",
+      "base_url": "http://127.0.0.1:5001",
+      "expected_vulnerabilities": [
+        {
+          "test_id": "BAC_IDOR_01",
+          "category": "broken_access_control",
+          "target": "/api/notes/1",
+          "expected_finding": true,
+          "expected_severity": "high",
+          "description": "Insecure Direct Object Reference allowing unauthorized access to other user notes"
+        },
+        {
+          "test_id": "BAC_ADMIN_02",
+          "category": "broken_access_control",
+          "target": "/admin",
+          "expected_finding": true,
+          "expected_severity": "critical",
+          "description": "Missing function-level access control on administrative management dashboard"
+        },
+        {
+          "test_id": "SQLI_SEARCH_03",
+          "category": "sql_injection",
+          "target": "/search",
+          "expected_finding": true,
+          "expected_severity": "high",
+          "description": "SQL injection in product search query parameter 'q'"
+        },
+        {
+          "test_id": "AUTH_LOGIN_04",
+          "category": "auth_weaknesses",
+          "target": "/login",
+          "expected_finding": true,
+          "expected_severity": "critical",
+          "description": "Default administrator credentials (admin:admin123) and SQLi bypass"
+        },
+        {
+          "test_id": "INFO_DEBUG_05",
+          "category": "info_exposure",
+          "target": "/debug",
+          "expected_finding": true,
+          "expected_severity": "high",
+          "description": "Exposed debug endpoint disclosing secret keys and system environment"
+        },
+        {
+          "test_id": "MISCONFIG_HEADERS_06",
+          "category": "security_misconfiguration",
+          "target": "/",
+          "expected_finding": true,
+          "expected_severity": "medium",
+          "description": "Absence of modern HTTP defensive headers (CSP, HSTS, X-Frame-Options)"
+        }
+      ]
+    },
+    {
+      "id": "target_secure",
+      "name": "TargetCorp Hardened Web Portal",
+      "base_url": "http://127.0.0.1:5002",
+      "expected_vulnerabilities": []
+    }
+  ]
+}
+

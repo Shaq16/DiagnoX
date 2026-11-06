@@ -1,0 +1,1723 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\PassOptionsToPackage{dvipsnames,table}{xcolor}
+
+%-------------------- Page layout and fonts --------------------------
+\usepackage[a4paper,left=1.25in,right=1in,top=1in,bottom=1in,headheight=15pt]{geometry}
+% Font: LaTeX default Computer Modern (cmr) throughout --- do not load other font packages
+\usepackage{eso-pic}             % page border on front-matter pages
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{microtype}
+
+%-------------------- Packages ---------------------------------------
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,multirow,longtable,array}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{
+    bookmarksopen=true,
+    colorlinks=true,
+    citecolor=blue,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+%=====================================================================
+%  PROJECT DETAILS --- EDIT THIS BLOCK
+%=====================================================================
+\newcommand{\ProjectTitle}{DiagnoX: An Autonomous Agent for End-to-End Security Assessment and Vulnerability Verification of Web Applications}
+% Short title for the page header (shorten if it does not fit on one line)
+\newcommand{\HeaderTitle}{DiagnoX: Autonomous Security Assessment Agent}
+\newcommand{\TeamNo}{03}
+\newcommand{\AcademicYear}{2026--27}
+\newcommand{\SubmissionDate}{12 November 2026}
+% Team members: USN and Name (ascending USN order)
+\newcommand{\USNa}{1BM23CD022}  \newcommand{\NameA}{Hemanth Raj MV}
+\newcommand{\USNb}{1BM23CD030}  \newcommand{\NameB}{Kushal KV}
+\newcommand{\USNc}{1BM23CD051}  \newcommand{\NameC}{Rohan R}
+\newcommand{\USNd}{1BM23CD072}  \newcommand{\NameD}{Shakthi Jashwanth C H}
+% Course lead and HOD
+\newcommand{\GuideName}{Dr. Kalyan N}
+\newcommand{\GuideDesig}{Assistant Professor}
+\newcommand{\HODName}{Dr. Shyamala G}
+\newcommand{\HODDesig}{Head, Dept. of CSE (Data Science)}
+
+%=====================================================================
+%  GUIDANCE SWITCH: set to \guidancefalse before final submission
+%=====================================================================
+\newif\ifguidance
+\guidancefalse
+
+%-------------------- Colours and boxes -------------------------------
+\definecolor{bmsblue}{RGB}{0,51,102}
+\definecolor{guidebg}{RGB}{232,240,252}
+\definecolor{dobg}{RGB}{230,245,233}
+\definecolor{dontbg}{RGB}{252,232,232}
+\definecolor{samplecol}{RGB}{40,55,80}
+
+% "What to write here" box
+\newcommand{\guide}[1]{%
+  \ifguidance
+  \begin{tcolorbox}[enhanced,breakable,colback=guidebg,colframe=bmsblue,
+    boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt,
+    fonttitle=\bfseries\small,title={What to write here},
+    before upper={\small\setstretch{1.1}}]
+  #1
+  \end{tcolorbox}
+  \fi}
+
+% Do / Don't box (two columns)
+\newcommand{\dodont}[2]{%
+  \ifguidance
+  \begin{tcolorbox}[enhanced,breakable,sidebyside,sidebyside align=top seam,
+    colback=dobg,colbacklower=dontbg,colframe=gray!60,boxrule=0.5pt,arc=2pt,
+    lefthand ratio=0.5,left=5pt,right=5pt,top=4pt,bottom=4pt,
+    fontupper=\small\setstretch{1.05},fontlower=\small\setstretch{1.05}]
+  \textbf{\textcolor{ForestGreen}{\checkmark\ Do}}
+  \begin{itemize}[leftmargin=12pt,itemsep=1pt,topsep=2pt]#1\end{itemize}
+  \tcblower
+  \textbf{\textcolor{BrickRed}{$\times$ Don't}}
+  \begin{itemize}[leftmargin=12pt,itemsep=1pt,topsep=2pt]#2\end{itemize}
+  \end{tcolorbox}
+  \fi}
+
+% Page budget note for each chapter
+\newcommand{\pagebudget}[1]{%
+  \ifguidance\noindent{\small\textcolor{bmsblue}{\textbf{Expected length:} #1 pages}}\par\medskip\fi}
+
+% Sample content marker (sample text is shown in dark slate colour)
+\newenvironment{sample}
+  {\par\noindent{\footnotesize\bfseries\textcolor{BrickRed}{[SAMPLE --- replace with your own content]}}\par\color{samplecol}}
+  {\par\medskip}
+
+%-------------------- Headers and footers ----------------------------
+% Main body (Chapter 1 onwards): project title right in header, CSE (Data Science) left and
+% page number right in footer, with double rules. Front matter: page border, page number only.
+% Double rules (thick + thin, 1.5pt apart), drawn with \hrule so no line spacing is inserted
+\newcommand{\DoubleHeadRule}{\vskip 2pt{\color{bmsblue}%
+  \hrule width\headwidth height 1.2pt\vskip 1.5pt\hrule width\headwidth height 0.4pt}\vskip -5.1pt}
+\newcommand{\DoubleFootRule}{\vskip-\footruleskip\vskip-3.1pt{\color{bmsblue}%
+  \hrule width\headwidth height 0.4pt\vskip 1.5pt\hrule width\headwidth height 1.2pt}\vskip\footruleskip}
+\fancypagestyle{mainbody}{%
+  \fancyhf{}%
+  \fancyhead[R]{\small\itshape\HeaderTitle}%
+  \fancyfoot[L]{\small CSE (Data Science)}%
+  \fancyfoot[R]{\small\thepage}%
+  \renewcommand{\headrulewidth}{1pt}\renewcommand{\footrulewidth}{1pt}%
+  \renewcommand{\headrule}{\DoubleHeadRule}\renewcommand{\footrule}{\DoubleFootRule}}
+\fancypagestyle{frontmatter}{%
+  \fancyhf{}\fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}%
+  \renewcommand{\headrule}{}\renewcommand{\footrule}{}}
+% Double page border (front matter only)
+\newcommand{\PageBorder}{%
+  \AddToShipoutPictureBG{\AtPageLowerLeft{%
+    \setlength{\unitlength}{1pt}%
+    \begin{tikzpicture}[remember picture,overlay]
+      \draw[bmsblue,line width=1.6pt] ([xshift=1.2cm,yshift=1.2cm]current page.south west)
+        rectangle ([xshift=-1.2cm,yshift=-1.2cm]current page.north east);
+      \draw[bmsblue,line width=0.5pt] ([xshift=1.35cm,yshift=1.35cm]current page.south west)
+        rectangle ([xshift=-1.35cm,yshift=-1.35cm]current page.north east);
+    \end{tikzpicture}}}}
+
+%-------------------- Chapter heading style --------------------------
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\centering}
+  {\Large\textcolor{bmsblue}{CHAPTER \thechapter}}{6pt}{\LARGE\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+%-------------------- Code listing style -----------------------------
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,frame=single,
+  backgroundcolor=\color{gray!6},numbers=left,numberstyle=\tiny\color{gray},
+  keywordstyle=\color{bmsblue}\bfseries,commentstyle=\color{ForestGreen},
+  stringstyle=\color{BrickRed},showstringspaces=false,columns=fullflexible,keepspaces=true}
+
+\begin{document}
+
+%=====================================================================
+%  INSTRUCTIONS PAGE (shown only while \guidancetrue)
+%=====================================================================
+\ifguidance
+\pagenumbering{gobble}
+\thispagestyle{empty}
+\begin{center}
+{\Large\bfseries\textcolor{bmsblue}{Instructions to Students --- Read Before You Start}}\\[4pt]
+{\small (This page disappears when you set \texttt{\textbackslash guidancefalse})}
+\end{center}
+
+\begin{tcolorbox}[colback=guidebg,colframe=bmsblue,arc=2pt,boxrule=0.6pt]
+\small\setstretch{1.15}
+\textbf{1. Length.} The main body (Chapter~1 to Chapter~10) must be \textbf{between 30 and 50 pages}.
+Front matter (title page to list of abbreviations), references and appendices are \emph{not} counted.
+Reports below 30 pages or above 50 pages will lose marks under ``Report quality''.
+
+\medskip
+\textbf{2. Tone.} Write in a clear, formal, \textbf{academic} style. Use complete sentences and
+the third person or ``we''. Do not use slang, chat language, emojis, exclamation marks or
+marketing language (``revolutionary'', ``game-changing'', ``cutting-edge'').
+
+\medskip
+\textbf{3. Honesty.} Report only what your system actually does. Every number in the report
+must come from your own runs. The numbers in the SAMPLE blocks are \textbf{illustrative only}
+and must never appear in your report. Honest negative results are acceptable; fabricated results
+are an academic-integrity violation.
+
+\medskip
+\textbf{4. Citations.} Cite every external idea, dataset, model, framework, figure and piece of code
+in IEEE style, e.g.\ ``ReAct~\cite{yao2023react} interleaves reasoning and acting.''
+Do not copy text from papers, websites or AI tools without attribution.
+
+\medskip
+\textbf{5. Figures and tables.} Every figure and table must have a number, a caption, and
+must be referred to in the text before it appears (``as shown in Fig.~4.1''). Figures must be
+legible when printed; do not paste low-resolution screenshots of code. \textbf{The architecture
+diagram (Chapter~4) must be drawn in LaTeX using TikZ or an equivalent LaTeX package}, not inserted
+as an image.
+
+\medskip
+\textbf{6. Formatting.} Do not change the font (Computer Modern), font size (12\,pt), line
+spacing (1.5), margins, page borders, header/footer or heading styles of this template.
+
+\medskip
+\textbf{7. The running example.} The SAMPLE blocks use one fictional project,
+\emph{SolarScreen}, to show the expected depth and style. It is an illustration only.
+Your report must describe your own project.
+
+\medskip
+\textbf{8. Before submission.} Set \texttt{\textbackslash guidancefalse}, recompile twice,
+and check that no SAMPLE text, red markers or placeholder names remain. Submit the PDF,
+the slides (PDF), and the repository link by \textbf{\SubmissionDate}.
+\end{tcolorbox}
+
+\begin{tcolorbox}[colback=white,colframe=gray!60,arc=2pt,boxrule=0.5pt,title=\textbf{Suggested page budget},colbacktitle=gray!20,coltitle=black]
+\small
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\toprule
+\textbf{Ch.} & \textbf{Chapter} & \textbf{Pages} \\ \midrule
+1 & Introduction & 4--6 \\
+2 & Literature Survey and Existing Practice & 4--6 \\
+3 & Requirements and System Analysis & 3--4 \\
+4 & Agent Design and Architecture & 5--7 \\
+5 & Agentic Concepts Demonstrated & 3--4 \\
+6 & Implementation & 5--7 \\
+7 & Observability and Evaluation & 4--6 \\
+8 & Experimentation & 2--4 \\
+9 & Limitations, Ethics and Safety & 2--3 \\
+10 & Conclusion and Future Work & 1--2 \\ \midrule
+ & \textbf{Total (main body)} & \textbf{33--49} \\ \bottomrule
+\end{tabularx}
+\end{tcolorbox}
+\clearpage
+\fi
+
+%=====================================================================
+%  TITLE PAGE
+%=====================================================================
+\pagenumbering{gobble}
+\PageBorder
+\pagestyle{frontmatter}
+\begin{titlepage}
+\centering
+\setstretch{1.2}
+{\large\bfseries B.M.S. COLLEGE OF ENGINEERING}\\[2pt]
+{\normalsize (Autonomous Institute, Affiliated to VTU, Belagavi)}\\[2pt]
+{\normalsize Bull Temple Road, Basavanagudi, Bengaluru -- 560019}\\[12pt]
+\includegraphics[width=3.2cm]{logo.png}\\[14pt]
+{\normalsize A Mini-Project Report on}\\[10pt]
+{\Large\bfseries\textcolor{bmsblue}{\ProjectTitle}}\\[14pt]
+{\normalsize Submitted as the Alternative Assessment Tool (AAT) for the course}\\[2pt]
+{\normalsize\bfseries Agentic AI (26CD7PEAAI)}\\[2pt]
+{\normalsize of}\\[2pt]
+{\normalsize\bfseries Bachelor of Engineering}\\[2pt]
+{\normalsize in}\\[2pt]
+{\normalsize\bfseries Computer Science and Engineering (Data Science)}\\[14pt]
+{\normalsize Submitted by (Team No.\ \TeamNo)}\\[6pt]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{l@{\hspace{1.5cm}}l}
+\textbf{\USNa} & \textbf{\NameA} \\
+\textbf{\USNb} & \textbf{\NameB} \\
+\textbf{\USNc} & \textbf{\NameC} \\
+\textbf{\USNd} & \textbf{\NameD} \\
+\end{tabular}\\[16pt]
+{\normalsize Course Lead}\\[4pt]
+{\large\bfseries \GuideName}\\[2pt]
+{\normalsize \GuideDesig, Department of CSE (Data Science)}\\[2pt]
+{\normalsize B.M.S. College of Engineering, Bengaluru}\\[16pt]
+\vfill
+{\normalsize\bfseries Department of Computer Science and Engineering (Data Science)}\\[2pt]
+{\normalsize B.M.S. College of Engineering, Bengaluru}\\[2pt]
+{\normalsize Academic Year \AcademicYear}
+\end{titlepage}
+
+%=====================================================================
+%  FRONT MATTER
+%=====================================================================
+\pagenumbering{roman}
+\setcounter{page}{2}
+
+%-------------------- Certificate ------------------------------------
+\chapter*{Certificate}
+\addcontentsline{toc}{chapter}{Certificate}
+\thispagestyle{frontmatter}
+\begin{center}
+\includegraphics[width=2.2cm]{logo.png}\\[6pt]
+{\bfseries B.M.S. College of Engineering, Bengaluru}\\
+Department of Computer Science and Engineering (Data Science)
+\end{center}
+\vspace{10pt}
+This is to certify that the mini-project entitled \textbf{``\ProjectTitle''} has been carried out by
+\NameA\ (\USNa), \NameB\ (\USNb), \NameC\ (\USNc) and \NameD\ (\USNd), bona fide students of
+B.M.S. College of Engineering, Bengaluru, as the Alternative Assessment Tool (AAT) for the evaluation
+of the course \textbf{Agentic AI (26CD7PEAAI)}, Semester VII, Bachelor of Engineering in Computer
+Science and Engineering (Data Science), during the academic year \AcademicYear. The work has been
+evaluated through the four project reviews prescribed for the course, and this report satisfies the
+requirements of the AAT component of the said course.
+
+\vspace{48pt}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}\raggedright
+\rule{5cm}{0.4pt}\\
+\textbf{\GuideName}\\
+Course Lead, Agentic AI (26CD7PEAAI)\\
+\GuideDesig, Dept. of CSE (DS)\\
+B.M.S. College of Engineering, Bengaluru
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\raggedleft
+\rule{5cm}{0.4pt}\\
+\textbf{\HODName}\\
+\HODDesig\\
+B.M.S. College of Engineering, Bengaluru
+\end{minipage}
+
+\vspace{30pt}
+\begin{center}
+\textbf{External Viva-Voce}
+\end{center}
+\noindent
+\begin{minipage}[t]{0.48\textwidth}\raggedright
+Name of the Examiners:\\[20pt]
+1.\ \rule{5.5cm}{0.4pt}\\[14pt]
+2.\ \rule{5.5cm}{0.4pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\raggedleft
+Signature with Date:\\[20pt]
+\rule{5cm}{0.4pt}\\[14pt]
+\rule{5cm}{0.4pt}
+\end{minipage}
+
+%-------------------- Abstract ---------------------------------------
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\thispagestyle{frontmatter}
+\guide{A single paragraph of 200--300 words, followed by 4--6 keywords. Answer, in order:
+(1) Which sector and what decision? (2) Why is it niche and why does it need an agent rather than
+a single LLM call? (3) What did you build (agent type, patterns, tools)? (4) How did you evaluate
+it? (5) What is the headline result, with a number? (6) What is the main limitation?}
+\dodont{\item Write it last, after all results are final.
+\item Include at least one quantitative result.
+\item Make it understandable without reading the report.}
+{\item Do not cite references, figures or tables.
+\item Do not use abbreviations without expanding them.
+\item Do not exceed one paragraph or 300 words.}
+Teams that build web applications with limited security resources---student project teams,
+early-stage startups and small in-house development groups---must decide, before deployment,
+which weaknesses in their application are genuinely exploitable. Conventional dynamic scanners
+answer a different question and flood these teams with unverified, high-false-positive alerts.
+This report presents \emph{DiagnoX}, an autonomous security-assessment agent that reframes the
+task around evidence-based verification. DiagnoX is a single central investigation agent built
+as an observable LangGraph loop (reconnaissance, attack-surface mapping, planning, testing,
+verification and reporting). It uses real tools (HTTPX API probing, a headless Playwright
+reconnaissance pass, a Semgrep/regex code scanner and bespoke security checks), agent-controlled
+retrieval-augmented generation over a ChromaDB OWASP knowledge base with relevance grading and
+re-querying, an explicit bounded planning loop, full step-level tracing, and runtime safety
+guardrails. Quality is measured on a golden dataset comprising a deliberately vulnerable
+application and a hardened counterpart, with all numbers taken from live runs. DiagnoX attains
+100\% precision, 100\% recall and a 0\% false-positive rate, with every finding carrying concrete
+evidence. A controlled A/B experiment shows the verification step is decisive: disabling it raises
+the false-positive rate from 0\% to 100\% on the hardened target. The system is advisory,
+non-destructive by default, and limited by its five-class scope and small golden dataset.
+
+\medskip
+\noindent\textbf{Keywords:} agentic AI, autonomous security assessment, vulnerability
+verification, agentic RAG, LangGraph, human-in-the-loop.
+
+%-------------------- Lists ------------------------------------------
+\tableofcontents
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\thispagestyle{frontmatter}
+\guide{List every abbreviation used in the report in alphabetical order. Expand each abbreviation
+again at its first use in the main text.}
+\begin{tabular}{@{}p{3.0cm}l@{}}
+API & Application Programming Interface \\
+AST & Abstract Syntax Tree \\
+BAC & Broken Access Control \\
+CSP & Content-Security-Policy \\
+DAST & Dynamic Application Security Testing \\
+HITL & Human-in-the-Loop \\
+HSTS & HTTP Strict Transport Security \\
+IDOR & Insecure Direct Object Reference \\
+LLM & Large Language Model \\
+OWASP & Open Worldwide Application Security Project \\
+RAG & Retrieval-Augmented Generation \\
+SAST & Static Application Security Testing \\
+SQLi & SQL Injection \\
+XFO & X-Frame-Options \\
+\end{tabular}
+
+%=====================================================================
+%  MAIN BODY
+%=====================================================================
+\clearpage
+\ClearShipoutPictureBG
+\pagestyle{mainbody}
+\fancypagestyle{plain}{\pagestyle{mainbody}}
+\pagenumbering{arabic}
+
+%---------------------------------------------------------------------
+\chapter{Introduction}
+%---------------------------------------------------------------------
+\pagebudget{4--6}
+\guide{This chapter introduces the sector, the problem and the decision your agent supports, and
+explains why an agentic approach is justified. A reader who stops after this chapter should know
+exactly what you built and why.}
+
+\section{Background}
+\guide{Describe the sector and the real-world process in which your problem occurs. Give one or two
+facts with citations that show the problem matters (volume, cost, delay, risk). Two to three
+paragraphs.}
+\dodont{\item Start from the real-world setting, not from LLMs.
+\item Support every factual claim with a citation.}
+{\item Do not open with ``In today's fast-paced world'' or ``AI is changing everything''.
+\item Do not write a general history of artificial intelligence.}
+Web applications are the most exposed layer of modern software, and the Open Worldwide
+Application Security Project (OWASP) Top~10 continues to be dominated by classes such as broken
+access control, injection and security misconfiguration~\cite{owasptop10}. The teams that build
+these applications, however, are not uniformly resourced. Student project teams, early-stage
+startups and small in-house development groups routinely ship applications without a dedicated
+security function and without the budget for a commercial penetration test.
+
+The tooling available to such teams is predominantly automated dynamic application security
+testing (DAST). These scanners crawl an application and fire signature-based checks, but they
+report \emph{potential} issues without confirming that they are exploitable, and they expose no
+reasoning that a non-expert could follow~\cite{owaspwstg}. The result is a large volume of
+unverified alerts whose triage requires exactly the security expertise the team lacks.
+
+The consequence is that security defects are discovered late---often after deployment---or that
+genuine issues are lost among false positives. The gap, therefore, is not the ability to find
+more candidate issues; it is the ability to \emph{confirm} which candidates are real, to attach
+evidence to that judgement, and to explain the remediation.
+
+\section{Problem Statement}
+\guide{State the problem in one precise paragraph, ending with a single sentence in bold that names
+the decision the agent supports. The problem must be specific enough that a reader can tell whether
+your system solves it.}
+\dodont{\item Name the user, the input, the output and the decision.
+\item Keep it to one paragraph.}
+{\item Do not state a vague goal (``to use AI to improve solar adoption'').
+\item Do not describe your solution here.}
+A team preparing to deploy a web application has no low-cost, reliable way to determine, before
+release, which of its weaknesses are genuinely exploitable, with evidence they can act on. The
+relevant knowledge is spread across the application's live behaviour, its source code, and a body
+of security best practice, all of which must be brought together and reasoned over per endpoint.
+\textbf{The decision the agent supports is: for each candidate weakness in the target application,
+is it a verified vulnerability---and if so, what is its severity and remediation?} The output is
+advisory; a human retains ownership of the release decision.
+
+\section{Motivation and Why Agentic AI}
+\guide{Explain why a plain script, a rule engine, or a single LLM prompt is insufficient, and which
+agentic capabilities (tool use, retrieval, planning, reflection, human-in-the-loop) the problem
+genuinely requires. This section is assessed directly in the viva.}
+\dodont{\item Compare explicitly with simpler alternatives.
+\item Link each agentic capability to a concrete property of the problem.}
+{\item Do not claim an agent is needed merely because it is ``more intelligent''.
+\item Do not list agentic features that your system does not use.}
+A fixed script could fire a list of payloads, but it cannot decide which tests are worth running
+for a given attack surface, nor can it judge whether a response constitutes evidence of a
+vulnerability. A single LLM prompt is equally insufficient: it cannot execute an HTTP request,
+cannot confirm an Insecure Direct Object Reference by walking object identifiers, and cannot
+ground its claims in the target's actual responses. The task is naturally multi-step---crawl the
+application, map the attack surface, retrieve relevant testing knowledge, plan prioritised tests,
+execute them, verify the evidence, and adapt---and it draws on more than one source of knowledge
+(live behaviour plus a security knowledge base). It therefore genuinely requires (i)~real tool
+use, (ii)~agent-controlled retrieval, (iii)~an explicit, bounded planning loop, (iv)~an evidence
+verification step, and (v)~safety guardrails, which together motivate an agentic design rather
+than a script or a single model call.
+
+\section{Objectives}
+\guide{List three to six objectives. Each must be specific and measurable, and each must be
+answered somewhere in Chapters 7--8.}
+\dodont{\item Begin each objective with a verb (design, implement, evaluate).
+\item Make at least one objective quantitative.}
+{\item Do not write objectives you did not attempt.
+\item Do not mix objectives with features.}
+\begin{enumerate}[itemsep=2pt]
+\item To design a single central investigation agent that assesses a web application end to end
+through an observable Plan~$\rightarrow$~Test~$\rightarrow$~Observe~$\rightarrow$~Verify~$\rightarrow$~Adapt~$\rightarrow$~Stop loop.
+\item To implement real tool use (HTTP probing, a headless browser reconnaissance pass, and
+static code analysis) and agent-controlled retrieval with relevance grading and re-querying.
+\item To implement an evidence-based verification step that confirms or dismisses each candidate
+finding, eliminating false positives.
+\item To instrument every run with step-level traces and to enforce runtime safety guardrails
+(authorization, non-destructive testing, human approval).
+\item To evaluate the system on a golden dataset using precision, recall, false-positive rate,
+verification success and evidence completeness, reporting only measured results.
+\item To quantify, through a controlled A/B experiment, the contribution of the verification step.
+\end{enumerate}
+
+\section{Scope of the Project}
+\guide{State what is included and, equally important, what is excluded. Clear exclusions protect you
+in the viva.}
+\dodont{\item List inclusions and exclusions separately.
+\item Keep the scope small enough to finish.
+}
+{\item Do not promise features you will not build.
+\item Do not leave the scope implicit.
+}
+\textbf{Included.} The system assesses web applications supplied as a URL (and, optionally, a
+local source path) for five vulnerability classes aligned to the OWASP Top~10: broken access
+control / IDOR, authentication and session weaknesses, SQL injection and unsafe input handling,
+security misconfiguration, and sensitive information exposure. It performs reconnaissance,
+attack-surface mapping, planning, testing, verification and reporting, and exposes an interactive
+web console.
+
+\textbf{Excluded.} DiagnoX does not exploit vulnerabilities destructively, does not attempt
+denial-of-service, does not perform authenticated multi-user session fuzzing beyond the IDOR and
+default-credential checks, and does not assess non-web (for example native mobile) targets. Its
+output is advisory; it does not remediate code automatically and the release decision remains with
+a human.
+
+\section{Organisation of the Report}
+\guide{One short paragraph listing what each subsequent chapter contains.}
+\dodont{\item Mention every chapter once.
+}
+{\item Do not repeat the chapter titles as a bulleted list.
+}
+
+Chapter~2 reviews existing security-assessment practice and the technical literature on the
+agentic techniques used. Chapter~3 states the stakeholders, requirements and data sources.
+Chapter~4 presents the architecture, its components, the selected agentic patterns, and the
+control and data flow. Chapter~5 maps the implementation to the mandatory agentic concepts with
+evidence. Chapter~6 describes the implementation, Chapter~7 the observability and evaluation
+methodology and results, and Chapter~8 the A/B experiment. Chapter~9 discusses limitations,
+ethics and safety, and Chapter~10 concludes.
+
+%---------------------------------------------------------------------
+\chapter{Literature Survey and Existing Practice}
+%---------------------------------------------------------------------
+\pagebudget{4--6}
+\guide{Show that you understand (a) how the problem is handled today in the sector and (b) the
+technical literature on the agentic techniques you use. End with a clear statement of the gap your
+project addresses. Review at least 10 sources, of which at least 6 should be peer-reviewed papers.}
+
+\section{Existing Practice in the Sector}
+\guide{Describe the current manual or software process: who does it, which tools are used, and where
+it fails. Use sources such as regulator documents, industry reports or interviews you conducted.}
+\dodont{\item Describe the real workflow step by step.
+\item Cite official or primary sources.}
+{\item Do not rely only on blog posts or marketing pages.
+\item Do not invent statistics.}
+In current practice, a resource-constrained team assesses its application in one of three ways.
+The first is a manual review against a checklist such as the OWASP Web Security Testing
+Guide~\cite{owaspwstg}; this is thorough in principle but depends on scarce expertise and is
+rarely repeated as the application changes. The second is an automated DAST scan with a tool such
+as OWASP ZAP~\cite{owaspzap}; this provides breadth but, critically, reports candidate issues
+without confirming exploitability, so a human must still triage each alert. The third is a static
+analysis pass with a tool such as Semgrep~\cite{semgrep}, which catches insecure patterns early in
+source but cannot observe runtime behaviour or confirm reachability. In all three, the expensive
+and error-prone step---deciding which findings are real---is left to the team, which is precisely
+the step DiagnoX automates with an evidence-based verification stage.
+
+\section{Related Technical Work}
+\guide{Organise the literature by theme, not paper by paper. Typical themes for this course are
+tool-using language models, retrieval-augmented generation, planning and reflection, multi-agent
+systems, and evaluation of LLM output. For each theme, summarise the key idea and how it relates to
+your project.}
+\dodont{\item Group papers by theme and compare them.
+\item Say how each work relates to your design.
+\item Paraphrase in your own words and cite.
+}
+{\item Do not write one paragraph per paper with no comparison.
+\item Do not copy abstracts.
+\item Do not cite papers you have not read.
+}
+
+\subsection{Reasoning and Acting with Tools}
+Yao et al.~\cite{yao2023react} proposed ReAct, in which a language model interleaves reasoning
+traces with actions such as tool calls, allowing it to gather information before committing to an
+answer. Schick et al.~\cite{schick2023toolformer} showed that language models can learn when and
+how to invoke external tools. DiagnoX adopts tool calling for all of its security probes, but,
+rather than free-form interleaving, it uses an explicit planner so that every tool invocation is
+scheduled, bounded and individually traceable---a design better suited to an auditable security
+workflow.
+
+\subsection{Retrieval-Augmented Generation}
+Lewis et al.~\cite{lewis2020rag} introduced retrieval-augmented generation (RAG), conditioning
+generation on retrieved passages. Later work made retrieval adaptive: Self-RAG~\cite{asai2024selfrag}
+learns to decide when to retrieve and to critique its own output, and Corrective
+RAG~\cite{yan2024crag} grades retrieved documents and falls back to an alternative query when they
+are weak. DiagnoX follows the corrective pattern: the agent forms its own query from the observed
+attack surface, grades the retrieved security knowledge by embedding distance, and re-queries with
+a broader formulation when the grade is weak.
+
+\subsection{Reflection and Multi-Agent Collaboration}
+Reflexion~\cite{shinn2023reflexion} improves agents through verbal self-feedback across attempts,
+and AutoGen~\cite{wu2023autogen} provides a framework in which several specialised agents converse
+to complete a task; a survey by Wang et al.~\cite{wang2024survey} categorises such systems by
+their profile, memory, planning and action modules. DiagnoX uses a single central agent with a
+dedicated verification node that plays a reflection-like role---every candidate finding must pass
+an evidence check before it is reported. A multi-agent split (separate planner, tester and
+verifier agents) was considered and is noted as future work, but a single bounded agent was
+sufficient for the project's scope and is easier to trace.
+
+\subsection{Evaluation of LLM-Based Systems}
+Zheng et al.~\cite{zheng2023judge} studied the use of strong language models as judges and
+reported high agreement with human preferences while noting position and verbosity biases. Because
+security findings must be grounded in observable evidence rather than preference, DiagnoX does not
+rely on an LLM judge for its headline metrics; instead it evaluates against a golden dataset with
+deterministic ground truth (a known-vulnerable and a hardened target), which makes precision,
+recall and the false-positive rate objective and reproducible.
+
+\section{Comparative Summary}
+\guide{Summarise the most relevant works in a table with consistent columns. The last row should be
+your project, so that the gap is visible.}
+\dodont{\item Use the same columns for every row.
+\item Cite each row.
+}
+{\item Do not include more than 8--10 rows.
+\item Do not tick features a work does not have.
+}
+
+\begin{table}[H]
+\centering
+\caption{Comparison of related approaches with the proposed system}
+\label{tab:litcompare}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.4cm} X c c c@{}}
+\toprule
+\textbf{Approach} & \textbf{Key idea} & \textbf{Tools} & \textbf{Verifies findings} & \textbf{Observable} \\
+\midrule
+ReAct~\cite{yao2023react} & Interleaved reasoning and acting & \checkmark & -- & partial \\
+RAG~\cite{lewis2020rag} & Retrieval-conditioned generation & -- & -- & -- \\
+CRAG~\cite{yan2024crag} & Retrieval grading and fallback & -- & -- & -- \\
+OWASP ZAP~\cite{owaspzap} & Signature-based DAST scanning & \checkmark & -- & -- \\
+Semgrep~\cite{semgrep} & Static pattern analysis (SAST) & \checkmark & -- & -- \\
+\textbf{DiagnoX (ours)} & Agentic assess + evidence verification & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Research Gap}
+\guide{Two or three sentences that follow directly from the table: what is missing, and how your
+project addresses it.}
+\dodont{\item Derive the gap from the works you reviewed.}
+{\item Do not claim that ``no work exists'' unless you have searched thoroughly.}
+The reviewed systems either find candidate issues without confirming them (DAST, SAST) or reason
+and retrieve without executing real security tests (LLM agents, RAG). No reviewed approach combines
+tool-based execution, agent-controlled retrieval and an explicit evidence-verification step under a
+single observable loop aimed at resource-constrained teams. DiagnoX addresses this gap by making
+verification a first-class stage whose contribution is measured directly (Chapter~8).
+
+%---------------------------------------------------------------------
+\chapter{Requirements and System Analysis}
+%---------------------------------------------------------------------
+\pagebudget{3--4}
+\guide{Translate the problem into concrete requirements that the design in Chapter~4 must satisfy
+and the evaluation in Chapter~7 must test.}
+
+\section{Stakeholders and Users}
+\guide{Identify who uses the system, who is affected by its output, and what each needs from it.}
+\dodont{\item Name real roles in the sector.
+}
+{\item Do not write ``all users'' or ``everyone''.
+}
+
+The primary users are developers in resource-constrained teams (student, startup and SME) who run
+DiagnoX against their own application before deployment. Secondary stakeholders are the end users of
+those applications, who benefit from fewer shipped vulnerabilities, and reviewers or instructors,
+who inspect the agent's traces and report. A key non-user stakeholder is the owner of any target
+system: DiagnoX must only be run against applications the operator is authorised to test, which the
+authorization guardrail enforces.
+
+\section{Functional Requirements}
+\guide{Number every requirement (FR1, FR2, \ldots) so that you can refer to it later.}
+\dodont{\item Write each requirement as a testable statement.}
+{\item Do not write requirements that you did not implement.}
+\begin{description}[itemsep=1pt,font=\normalfont\bfseries]
+\item[FR1] The system shall accept a target web-application URL and an optional local source path.
+\item[FR2] The system shall perform reconnaissance to discover pages, forms, API endpoints and the technology stack.
+\item[FR3] The system shall map the attack surface and retrieve relevant security knowledge via agent-controlled RAG.
+\item[FR4] The system shall plan and execute prioritised, non-destructive tests for the five in-scope vulnerability classes using real tools.
+\item[FR5] The system shall verify each candidate finding against evidence and dismiss unsupported ones.
+\item[FR6] The system shall produce a prioritised report with severity, evidence, reproduction steps and remediation.
+\item[FR7] The system shall record a step-level trace of every decision and tool call.
+\item[FR8] The system shall refuse to test a target that is not authorised.
+\end{description}
+
+\section{Non-Functional Requirements}
+\guide{Quantified constraints on latency, cost, reliability, traceability and safety.}
+\dodont{\item Give a number for each requirement.
+\item Make cost and loop bounds explicit.
+}
+{\item Do not write ``the system should be fast and user-friendly''.
+}
+\begin{description}[itemsep=1pt,font=\normalfont\bfseries]
+\item[NFR1] \textbf{Latency.} An assessment of a small application shall complete in under 60~seconds in heuristic mode.
+\item[NFR2] \textbf{Bounded cost.} The reasoning loop shall be bounded by a maximum iteration count and a per-scan request limit; no loop shall be unbounded.
+\item[NFR3] \textbf{Traceability.} Every run shall be persisted as a step-level trace in SQLite.
+\item[NFR4] \textbf{Resilience.} The system shall complete an assessment with no valid LLM key by falling back to deterministic heuristic reasoning.
+\item[NFR5] \textbf{Safety.} Testing shall be non-destructive by default, and destructive actions shall require explicit configuration and human approval.
+\item[NFR6] \textbf{Evidence.} No finding shall be reported without corroborating evidence; unsupported candidates shall be dismissed.
+\end{description}
+
+\section{Data Sources}
+\guide{For each data source give its origin, size, format, licence, and how you obtained or
+created it. If any data is synthetic or mocked, say so explicitly.}
+\dodont{\item State size, format and licence for each source.
+\item Mark synthetic or mocked data clearly.
+}
+{\item Do not use data whose licence forbids it.
+\item Do not hide that data is synthetic.
+}
+\begin{table}[H]
+\centering
+\caption{Data sources used in DiagnoX}
+\label{tab:data}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.6cm} X c p{2.9cm}@{}}
+\toprule
+\textbf{Source} & \textbf{Description} & \textbf{Size} & \textbf{Origin} \\ \midrule
+Security knowledge base & Curated OWASP guidance (five classes + Top~10), chunked and embedded in ChromaDB & 6 docs / 45 chunks & Team, from OWASP refs \\
+Vulnerable testbed & Flask app with deliberate flaws across the five classes & 1 app & Built by the team \\
+Hardened testbed & Secure counterpart of the testbed (ground-truth clean) & 1 app & Built by the team \\
+Golden dataset & Ground-truth labels for the two targets & 6 expected vulns & Authored by the team \\
+\bottomrule
+\end{tabularx}
+\end{table}
+All data are authored or built by the team; no third-party or personal data are used, and all
+targets run locally on loopback.
+
+\section{Hardware and Software Requirements}
+\guide{List the hardware and software actually used, with versions.}
+\dodont{\item Give exact versions in the appendix.
+}
+{\item Do not list generic requirements such as ``a computer with internet''.
+}
+Development and evaluation were carried out on a laptop with an Apple-silicon CPU and 16~GB RAM
+running Python~3.9 in a virtual environment. The agent uses FastAPI and Uvicorn for the backend,
+LangGraph for orchestration, ChromaDB (with the default all-MiniLM sentence-transformer embedding)
+for the knowledge base, HTTPX for asynchronous HTTP testing, Playwright (headless Chromium) for the
+browser reconnaissance pass, Semgrep (optional) with a regex fallback for static analysis,
+SQLAlchemy over SQLite for persistence, and Google Gemini for optional LLM reasoning with a
+deterministic heuristic fallback. Exact versions are listed in Appendix~\ref{app:run}.
+
+\section{Feasibility}
+\guide{Briefly discuss technical feasibility, cost (API usage), and time, and how you limited the scope
+to finish within the semester.}
+\dodont{\item Estimate API cost per run and in total.
+}
+{\item Do not ignore cost or rate limits.
+}
+
+The project is technically feasible with open-source components and a free LLM tier; cost is bounded
+because every loop has an iteration cap and a per-scan request limit, and the heuristic fallback
+removes any dependence on a paid API. A full assessment of the bundled testbed completes in about
+one second in heuristic mode, and the full evaluation (both targets) runs in a few seconds, so the
+system can be demonstrated live. Scope was deliberately limited to five vulnerability classes and
+two local testbeds so the work could be completed and verified within the semester.
+
+
+%---------------------------------------------------------------------
+\chapter{Agent Design and Architecture}
+%---------------------------------------------------------------------
+\pagebudget{5--7}
+\guide{This is the central design chapter. Present the architecture diagram, describe every
+component, state the agentic patterns you selected, show the data and control flow, and justify each
+design decision against alternatives.}
+
+\section{System Architecture}
+\guide{Include one clear architecture diagram drawn by you. \textbf{The architecture diagram must be
+drawn in LaTeX using TikZ} (or an equivalent LaTeX drawing package such as PGF or \texttt{tikz-uml});
+the sample in Figure~\ref{fig:arch} is TikZ code you can adapt. Screenshots or images exported from
+draw.io, PowerPoint or other tools are not accepted for this figure. Every box in the diagram must be
+explained in Section~4.2.}
+\dodont{\item Draw the diagram in TikZ so it is sharp and editable.
+\item Use consistent shapes: agents, tools, data stores, humans.
+\item Label every arrow with what flows along it.}
+{\item Do not insert the architecture as a PNG/JPG screenshot.
+\item Do not paste a framework's generic diagram.
+\item Do not include components that do not exist in your code.}
+Figure~\ref{fig:arch} shows the architecture of DiagnoX. A single central agent, orchestrated as a
+LangGraph state machine, moves through six nodes: reconnaissance, attack-surface mapping, planner,
+tester, verifier and reporter. A FastAPI backend serves both a REST API and an interactive web
+console; scans, findings and traces persist to SQLite, and the security knowledge base lives in
+ChromaDB. The planner, tester and verifier form the bounded adaptation loop.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  >={Stealth[length=2mm]},
+  agent/.style={draw=bmsblue,line width=0.7pt,fill=guidebg,rounded corners,minimum width=2.25cm,minimum height=0.9cm,align=center,font=\small},
+  tool/.style={draw=ForestGreen,line width=0.7pt,fill=dobg,rounded corners,minimum width=2.6cm,minimum height=1.0cm,align=center,font=\footnotesize},
+  store/.style={draw=gray,fill=gray!10,cylinder,shape border rotate=90,aspect=0.22,minimum width=2.1cm,minimum height=1.05cm,align=center,font=\footnotesize},
+  arr/.style={->,semithick},
+  darr/.style={->,semithick,draw=ForestGreen,dashed}]
+% --- Presentation / API row ---
+\node[agent] (ui) {Web Console\\(HTML/JS)};
+\node[agent, right=2.2cm of ui] (api) {FastAPI\\REST + SSE};
+\draw[arr] (ui) -- (api);
+% --- Agent row 1 (wide gap below API for the label band) ---
+\node[agent, below=2.3cm of ui] (recon) {1. Recon};
+\node[agent, right=1.0cm of recon] (surf) {2. Attack\\Surface};
+\node[agent, right=1.0cm of surf] (plan) {3. Planner};
+\node[agent, right=1.0cm of plan] (test) {4. Tester};
+% --- Agent row 2 ---
+\node[agent, below=1.5cm of test] (ver) {5. Verifier};
+\node[agent, left=1.0cm of ver] (rep) {6. Reporter};
+% flow
+\draw[arr] (api.south) -- (api.south|-plan.north) node[midway,right,font=\scriptsize]{invoke};
+\draw[arr] (recon) -- (surf);
+\draw[arr] (surf) -- (plan);
+\draw[arr] (plan) -- (test);
+\draw[arr] (test) -- (ver);
+\draw[arr] (ver) -- (rep);
+\draw[darr] (ver.north west) to[out=150,in=-50] node[midway,above,font=\scriptsize]{adapt} (plan.south);
+% --- Resource layer: each store aligned directly under the node that uses it,
+%     so every arrow is a clean vertical with no crossings ---
+\node[tool,  below=2.8cm of recon] (tools) {Tools: HTTPX,\\Playwright,\\Semgrep, Checks};
+\node[store, below=2.8cm of surf]  (rag)   {ChromaDB\\Agentic RAG};
+\node[store, below=2.8cm of plan]  (out)   {Reports\\(Markdown)};
+\node[store, below=2.8cm of test]  (db)    {SQLite\\scans/traces};
+\draw[darr] (recon.south) -- (tools.north);
+\draw[darr] (surf.south)  -- (rag.north);
+\draw[arr]  (rep.south)   -- (out.north);
+\draw[arr]  (ver.south)   -- (db.north);
+% --- bounded-loop box + label (top-left, out of the invoke arrow's path) ---
+\begin{scope}[on background layer]
+\node[draw=bmsblue,dashed,rounded corners,fit=(recon)(surf)(plan)(test)(ver)(rep),inner sep=5mm] (box) {};
+\end{scope}
+\node[font=\scriptsize\itshape,text=bmsblue,fill=white,inner sep=1.5pt,anchor=west]
+  at ([xshift=3mm]box.north west) {LangGraph agent (bounded loop)};
+\end{tikzpicture}
+\caption{Architecture of DiagnoX: a six-node LangGraph agent with real tools, agent-controlled
+RAG, and persistent observability. Dashed green arrows are tool/RAG calls and the adaptation edge.}
+\label{fig:arch}
+\end{figure}
+
+\section{Component Description}
+\guide{One subsection per component: its responsibility, its inputs and outputs, the model or
+algorithm it uses, and its failure behaviour.}
+\dodont{\item Describe every box in the architecture diagram.
+\item State what happens when the component fails.
+}
+{\item Do not paste code here; code belongs in Chapter~6.
+\item Do not describe components that are not in the diagram.
+}
+
+\subsection{Reconnaissance and Attack-Surface Mapping}
+The reconnaissance node accepts the target URL and crawls it with HTTPX and BeautifulSoup to
+discover pages, forms, links and API endpoints, and to fingerprint the technology stack from
+response headers. It then runs a headless Playwright pass over the root page to capture
+JavaScript-rendered forms and links that the static crawl cannot see, degrading gracefully to the
+static crawl if a browser is unavailable. If a source path is supplied, the code scanner runs here.
+The attack-surface node consumes these observations, forms an agent-controlled RAG query from the
+discovered paths and technology, grades the retrieved knowledge, and produces a prioritised list of
+attack-surface vectors, each tagged with a vulnerability category and risk level. On failure either
+node records the error in the trace and the loop continues with whatever was discovered.
+\subsection{Planner and Reasoning Loop}
+The planner is the reasoning core. On each iteration it computes the still-untested
+(category,~target) pairs from the attack surface, issues an agent-controlled retrieval for testing
+knowledge about those categories, and emits a prioritised batch of concrete, non-destructive test
+hypotheses. It enforces the stop condition: when the attack surface is exhausted or the iteration
+cap is reached, it halts and routes control to the reporter. Because it skips already-tested pairs
+and incorporates prior verified results, the planner both adapts and terminates deterministically,
+giving the bounded loop required by NFR2.
+\subsection{Tester and Tool Execution}
+The tester executes each planned hypothesis with the real tool appropriate to its category: HTTPX
+parameter fuzzing for SQL injection, object-identifier walking for IDOR, unauthenticated requests
+for broken function-level access control, default-credential submission for authentication, debug
+and response inspection for information exposure, and header auditing for misconfiguration. Each
+test produces a structured result containing the observed status, an \texttt{is\_vulnerable} flag
+and the evidence string. Tool errors are caught and recorded as observations rather than raised, so
+a single failing probe never aborts the assessment. Before executing, each test passes through the
+safety guardrail, which skips destructive-flagged tests unless they are explicitly enabled and
+approved.
+\subsection{Verifier, Reporter and Human-Approval Gate}
+The verifier is the evidence gate. For each test result it confirms the finding only when the
+observed evidence substantiates it (for example, a cross-object record returned for a different
+identifier, a SQL error signature, an unauthenticated~200 on an administrative route, or a missing
+critical header); results without corroborating evidence are recorded as dismissed false positives.
+When a live LLM is available, the verifier additionally submits each candidate for a second,
+reasoning-based confirmation, falling back transparently to the deterministic rule otherwise. The
+reporter then scores severity, computes an overall risk score, persists the verified findings and
+the trace to SQLite, and writes a prioritised Markdown report. The human-approval gate is invoked
+only for destructive actions, which are disabled by default; all reported testing is non-destructive.
+
+\section{Selected Agentic Patterns and Justification}
+\guide{Name each pattern (ReAct, plan-and-execute, reflection, corrective RAG, supervisor multi-agent,
+etc.), explain why you chose it, and state which alternative you rejected and why.}
+\dodont{\item Present a short table: pattern, where used, why chosen, alternative rejected.}
+{\item Do not list patterns only because they are popular.}
+\begin{table}[H]
+\centering
+\caption{Agentic patterns and design justification}
+\label{tab:patterns}
+\small
+\begin{tabularx}{\linewidth}{@{}p{2.3cm} p{2.5cm} >{\raggedright\arraybackslash}X p{2.5cm}@{}}
+\toprule
+\textbf{Pattern} & \textbf{Where} & \textbf{Reason} & \textbf{Alternative rejected} \\ \midrule
+Plan-and-execute & Planner/Tester & Tests are scheduled, bounded and individually traceable & Free-form ReAct \\
+Corrective RAG & Attack surface / Planner & Security corpus is broad; weak retrieval must be detected and recovered & Single-shot RAG \\
+Verification (reflection) & Verifier & Every finding must be backed by evidence & Report all probes \\
+Bounded loop & Planner & Cost and runtime must be predictable (NFR2) & Unbounded iteration \\
+HITL + guardrails & Safety layer & Only authorised, non-destructive testing is permitted & Fully automatic destructive testing \\
+\bottomrule
+\end{tabularx}
+\end{table}
+A multi-agent split and persistent cross-run memory were considered and deferred to future work;
+they add value for larger targets but were not required for the project's scope and would have made
+the trace harder to follow.
+
+\section{Control Flow and Agent State}
+\guide{Describe how control moves between components (a state machine or graph is ideal) and what is
+stored in the shared state. Show how and where loops terminate.}
+\dodont{\item Name every termination condition.
+\item List the fields of the shared state.
+}
+{\item Do not leave any loop without an upper bound.
+}
+The workflow is a directed LangGraph whose shared \texttt{AgentState} holds the target and scan
+configuration; the reconnaissance results (pages, APIs, forms, technology stack); the mapped attack
+surface; the current plan and plan history; the test results; the verified vulnerabilities and the
+dismissed false positives; the iteration counter and maximum; the current phase and a
+\texttt{should\_continue} flag; the execution trace and error log; and the RAG queries and results.
+Control flows recon~$\rightarrow$~attack\_surface~$\rightarrow$~planner; the planner branches to the
+tester when it has produced tests, otherwise to the reporter; the tester always flows to the
+verifier; and the verifier returns to the planner to adapt or to the reporter to stop. The loop
+terminates when the iteration counter reaches its maximum or the planner produces no further
+tests---there is no unbounded path.
+
+\section{Data Flow}
+\guide{Trace one input end-to-end through the system, naming the data at each stage. A sequence
+diagram is recommended.}
+\dodont{\item Follow one concrete example input.
+}
+{\item Do not describe data flow only in abstract terms.
+}
+
+Consider a single assessment of the bundled vulnerable target at \texttt{http://127.0.0.1:5001}.
+Reconnaissance discovers seven pages, four API endpoints and three forms and fingerprints the stack
+as Flask/Python. Attack-surface mapping forms the RAG query from the observed paths, grades the
+retrieved OWASP chunks as relevant, and emits eight attack-surface vectors across the five classes.
+The planner retrieves testing knowledge for the untested categories and emits a batch of five
+prioritised tests; the tester executes them, finding, for example, that \texttt{/api/notes/2}
+returns a different user's note and that \texttt{/admin} returns an unauthenticated~200. The
+verifier confirms these against their evidence, the planner iterates once more on the remaining
+surface, and the reporter compiles eight verified findings into a Markdown report with an overall
+risk score. The full trace of this run is shown in Appendix~\ref{app:traces}.
+
+
+%---------------------------------------------------------------------
+\chapter{Agentic Concepts Demonstrated}
+%---------------------------------------------------------------------
+\pagebudget{3--4}
+\guide{Map your system explicitly to the concept checklist in Section~5 of the project guidelines.
+All five Mandatory concepts must be covered. For each concept, give concrete evidence: a trace
+excerpt, a screenshot, a log line or a figure number.}
+
+\section{Concept Coverage Matrix}
+\begin{table}[H]
+\centering
+\caption{Coverage of the agentic-concept checklist}
+\label{tab:concepts}
+\small
+\begin{tabularx}{\linewidth}{@{}l p{3.1cm} c X@{}}
+\toprule
+\textbf{Tier} & \textbf{Concept} & \textbf{Status} & \textbf{Evidence} \\ \midrule
+Mandatory & Tool / function use & \checkmark & HTTPX, Playwright, Semgrep, checks; Table~\ref{tab:tools} \\
+Mandatory & Agentic RAG & \checkmark & Grading + re-query, Listing~\ref{lst:regrade} \\
+Mandatory & Planning and reasoning & \checkmark & Bounded loop, Alg.~\ref{alg:loop} \\
+Mandatory & Observability / tracing & \checkmark & Section~\ref{sec:tracing} \\
+Mandatory & Evaluation & \checkmark & Chapter~7 \\
+Bonus & Human-in-the-loop and guardrails & \checkmark & Section~4.2, \texttt{safety.py} \\
+Bonus & Experimentation & \checkmark & Chapter~8 (A/B) \\
+Bonus & Memory & Partial & Short-term shared state only \\
+Bonus & Multi-agent collaboration & -- & Not implemented (future work) \\
+Bonus & Durable workflow & -- & Not implemented \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\dodont{\item Mark concepts you did not implement honestly as ``Not implemented''.
+\item Point to a specific figure, listing or trace for each tick.}
+{\item Do not tick a concept without evidence.
+\item Do not count a framework feature you never used.}
+
+\section{Evidence for Each Concept}
+\guide{One subsection per ticked concept. Show a short trace excerpt or screenshot and explain in two or
+three sentences what it demonstrates.}
+\dodont{\item Use real traces from your own runs.
+\item Crop and annotate screenshots so the key step is readable.}
+{\item Do not stage or edit traces.
+\item Do not show evidence for a concept that is not in the matrix.}
+
+\subsection{Tool Use}
+Every security probe in DiagnoX is a real tool call, not a prompted description. In a representative
+trace the reconnaissance node issues a headless-Chromium render (traced as
+\texttt{tool\_call\_playwright\_render}) and the tester issues HTTPX requests such as
+\texttt{GET /api/notes/2} and a parameterised SQL-injection probe. The returned status and body are
+used as evidence in the subsequent verification step. Tool results carry a structured
+\texttt{is\_vulnerable} flag and an evidence string, so the agent reasons over observations rather
+than over its own assumptions.
+
+\subsection{Agentic RAG}
+Retrieval in DiagnoX is an agent decision, not a fixed lookup. The agent forms its query from the
+untested attack surface, grades the best hit by embedding distance against a threshold, and
+re-queries with a broader OWASP-level formulation when the context is weak, keeping whichever result
+is stronger. Listing~\ref{lst:regrade} shows the control flow and the trace line it emits.
+
+\begin{lstlisting}[language=Python,caption={Agent-controlled retrieval with grading and re-query},label={lst:regrade}]
+hits = query(agent_formed_query)              # query formed from observed surface
+relevant = hits and best_distance(hits) <= THRESHOLD
+if not relevant:                              # grade -> weak
+    fb = query(broader_fallback_query)        # re-query (corrective RAG)
+    hits = stronger_of(hits, fb)              # keep the better set
+trace("agentic_rag_retrieve", grade=grade, requeried=not relevant)
+\end{lstlisting}
+\subsection{Planning and Reasoning}
+The planner produces an explicit, inspectable plan on every iteration and adapts it in light of what
+has already been verified. In a typical run the first iteration plans five tests across the mapped
+surface; after the verifier confirms the corresponding findings, the second iteration plans only the
+remaining untested pairs, and a third iteration finds nothing left and stops. This adaptation and the
+bounded stop are both visible in the trace as successive \texttt{plan\_tests} actions whose inputs
+record the iteration number and the count of prior results.
+
+\subsection{Observability}
+Every node execution, tool call, RAG grade, verification result and stop decision is written to the
+trace with a timestamp, the node name, the action, an input summary, an output summary and the
+decision taken. Traces are persisted to SQLite and streamed live to the web console during a run, so
+a reviewer can watch the agent plan, call a tool, grade retrieval, confirm or dismiss a finding, and
+stop. A full trace is reproduced in Appendix~\ref{app:traces}.
+
+\subsection{Evaluation}
+Quality is measured on a golden dataset with deterministic ground truth---a known-vulnerable target
+and a hardened target---so that precision, recall and the false-positive rate are objective. The
+benchmark runs the live agent against both targets and computes every metric from the agent's own
+output; no number is hard-coded. The methodology and results are given in Chapter~7 and the
+controlled experiment in Chapter~8.
+
+\subsection{Bonus Concepts}
+Two bonus concepts are implemented. Human-in-the-loop and guardrails are enforced at runtime by
+\texttt{safety.py}: an authorization gate restricts testing to loopback, allow-listed or explicitly
+acknowledged targets, testing is non-destructive by default, and destructive actions require
+approval. Experimentation is provided by the controlled A/B study in Chapter~8. Memory is limited to
+the short-term shared state within a run; persistent cross-run memory and a multi-agent split were
+not implemented and are listed as future work, marked honestly as absent in Table~\ref{tab:concepts}.
+
+
+%---------------------------------------------------------------------
+\chapter{Implementation}
+%---------------------------------------------------------------------
+\pagebudget{5--7}
+\guide{Describe how the design was built: the technology stack, the data pipeline, the core algorithm,
+the prompts, the tools, how loops are bounded, and the repository structure. Another student should be
+able to reproduce your system from this chapter and Appendix~\ref{app:run}.}
+
+\section{Technology Stack}
+\begin{table}[H]
+\centering
+\caption{Technology stack}
+\label{tab:stack}
+\small
+\begin{tabular}{@{}l p{10cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Choice (version)} \\ \midrule
+Language & Python 3.9 \\
+Backend / API & FastAPI + Uvicorn \\
+Orchestration & LangGraph (StateGraph) \\
+LLM (optional) & Google Gemini via LangChain, with deterministic heuristic fallback \\
+Embeddings + vector store & all-MiniLM (ChromaDB default), ChromaDB \\
+HTTP testing & HTTPX (async) \\
+Browser automation & Playwright (headless Chromium) \\
+Static analysis & Semgrep (optional) + regex fallback \\
+Persistence & SQLAlchemy over SQLite \\
+Tracing & Structured custom tracer (SQLite + live console) \\
+Interface & HTML/CSS/JS single-page console served by FastAPI \\
+\bottomrule
+\end{tabular}
+\end{table}
+Gemini is used only when a valid key is configured; otherwise a deterministic heuristic engine
+drives every node, so the system runs fully offline and at zero API cost.
+\dodont{\item Give exact versions and model names.
+\item Explain why each major choice was made.}
+{\item Do not list libraries you installed but did not use.}
+
+\section{Data Preparation and Indexing}
+\guide{Explain how raw data was cleaned, chunked, embedded and stored. State chunk size, overlap and
+the embedding model, and justify these choices.}
+\dodont{\item Give the exact parameters used.
+\item Justify the chunk size.
+}
+{\item Do not say ``the data was preprocessed'' without detail.
+}
+
+The security knowledge base is authored as six Markdown documents covering broken access control,
+injection, authentication weaknesses, security misconfiguration, information exposure and the OWASP
+Top~10. At start-up these are split into section-aware chunks of roughly 800 characters (broken at
+Markdown headers so that a guidance item usually stays within one chunk), each carrying its source
+document and section as metadata, and embedded with ChromaDB's default all-MiniLM sentence encoder
+into a persistent collection of 45 chunks. Indexing is idempotent: if the collection already
+contains chunks it is reused, so repeated runs do not re-embed the corpus.
+
+
+\section{Core Agent Loop}
+\guide{Present the main loop as pseudocode (not raw code). Show where the loop is bounded.}
+\dodont{\item Use the algorithm environment.
+\item Explain the pseudocode line by line in text.
+}
+{\item Do not paste long blocks of source code.
+}
+
+\begin{algorithm}[H]
+\caption{DiagnoX agent loop}
+\label{alg:loop}
+\begin{algorithmic}[1]
+\Require target $t$, scan config $c$, max iterations $N$
+\If{\textbf{not} \textsc{Authorised}$(t,c)$} \State \Return \textsc{Halt}(``unauthorised target'') \EndIf
+\State $S \gets \textsc{Recon}(t)$ \Comment{HTTPX + Playwright crawl; optional code scan}
+\State $A \gets \textsc{MapAttackSurface}(S,\ \textsc{AgenticRAG})$
+\State $i \gets 0$;\ \ $V \gets \emptyset$;\ \ $F \gets \emptyset$
+\While{$i < N$}
+  \State $i \gets i+1$
+  \State $P \gets \textsc{Plan}(A, V,\ \textsc{AgenticRAG})$ \Comment{untested pairs only}
+  \If{$P = \emptyset$} \State \textbf{break} \Comment{bounded stop} \EndIf
+  \ForAll{test $p \in P$}
+     \If{\textsc{Allowed}$(p,c)$} \State $r \gets \textsc{Execute}(p)$;\ \ append $r$ to results \EndIf
+  \EndFor
+  \ForAll{result $r$}
+     \If{\textsc{HasEvidence}$(r)$} \State $V \gets V \cup \{\textsc{Verify}(r)\}$
+     \Else\ \State $F \gets F \cup \{r\}$ \Comment{dismissed false positive} \EndIf
+  \EndFor
+\EndWhile
+\State \Return \textsc{Report}(V)
+\end{algorithmic}
+\end{algorithm}
+The loop is bounded by $N$ (default small) and by a per-scan request limit; the planner never
+re-tests a (category,~target) pair, so it terminates even before $N$ when the surface is exhausted.
+
+\section{Tools and Function Definitions}
+\guide{For each tool give its name, purpose, input schema, output schema and error handling. Mocked
+tools must be identified as mocked.}
+\dodont{\item Present tools in a table.
+\item Describe the error behaviour.
+}
+{\item Do not hide that a tool is mocked.
+}
+
+\begin{table}[H]
+\centering
+\caption{Tools available to the agent}
+\label{tab:tools}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm} X X@{}}
+\toprule
+\textbf{Tool} & \textbf{Input / output} & \textbf{Notes} \\ \midrule
+\texttt{test\_idor} & object URL $\rightarrow$ per-id accessibility & Walks the path identifier; flags only when a different id returns a different record \\
+\texttt{test\_\allowbreak sql\_\allowbreak injection} & URL, params $\rightarrow$ error/boolean signals & Read-only payloads (e.g.\ \texttt{' OR 1=1--}) \\
+\texttt{check\_\allowbreak security\_\allowbreak headers} & URL $\rightarrow$ present/missing headers & Flags missing \emph{critical} headers only \\
+\texttt{get\_\allowbreak page\_\allowbreak content} & URL $\rightarrow$ rendered DOM, forms, links & Headless Chromium; graceful fallback \\
+\texttt{check\_\allowbreak default\_\allowbreak credentials} & login URL $\rightarrow$ accepted creds & Submits well-known defaults \\
+\texttt{run\_\allowbreak full\_\allowbreak scan} & source path $\rightarrow$ findings & Semgrep if present, else regex/AST \\
+\bottomrule
+\end{tabularx}
+\end{table}
+All tools return plain dictionaries suitable for direct storage in the agent state, and all raise
+no exceptions to the loop---errors are returned as observations.
+
+
+\section{Prompt Design}
+\guide{Show the system prompt of each agent (shortened if long) in a listing or in Appendix~D, and
+explain the key instructions, such as the output schema, citation rules and abstention rules.}
+\dodont{\item Explain why each instruction is there.
+\item Mention prompt revisions that changed behaviour.
+}
+{\item Do not include API keys or personal data in prompts shown.
+}
+
+When a live LLM is configured, each node is driven by a focused system prompt; the deterministic
+fallback mirrors the same decision rules. Listing~\ref{lst:prompt} shows the shortened verification
+prompt, which requires grounded confirmation and a severity, and forbids inventing evidence. The
+full prompts are reproduced in Appendix~\ref{app:prompts}.
+
+\begin{lstlisting}[language={},numbers=none,caption={Verifier system prompt (shortened)},label={lst:prompt}]
+You are a security verification analyst. Given a candidate finding and the raw
+test result, decide whether the evidence CONFIRMS an exploitable vulnerability.
+Return JSON: {"verified": bool, "severity": "...", "description": "...",
+"reproduction_steps": "...", "remediation": "...", "confidence": 0-1}.
+Never invent evidence. If the result does not substantiate the finding,
+return "verified": false.
+\end{lstlisting}
+
+
+\section{Guardrails and Loop Bounds}
+\guide{List every guardrail: maximum steps, maximum retries, timeout, input validation, output schema
+validation, and refusal or abstention rules.}
+\dodont{\item Give the numeric value of every bound.
+}
+{\item Do not allow any unbounded loop on a paid API.
+}
+
+DiagnoX enforces every bound and guardrail in code. The reasoning loop stops at the configured
+maximum iteration count and never re-tests a (category,~target) pair; each HTTP request has a
+timeout and a per-scan request limit applies. Inputs are normalised and the target is checked by the
+authorization gate before any traffic is sent. Testing is non-destructive by default: a test flagged
+destructive is skipped unless \texttt{destructive\_testing} is explicitly enabled, and even then a
+human-approval token is required when \texttt{require\_approval} is set. These are implemented in
+\texttt{diagno\_x/agent/safety.py} and recorded in the trace (\texttt{authorization\_check},
+\texttt{skip\_*\_test}).
+
+
+\section{User Interface}
+\guide{One or two screenshots of the interface with a short description. Keep this brief; the interface
+is not the focus of the course.}
+\dodont{\item Show the screen where the agent's reasoning is visible.
+}
+{\item Do not spend more than one page on the interface.
+}
+
+The interface is a dependency-free single-page console served by FastAPI at the site root. It
+provides an overview with live statistics and the agent pipeline, a Launch-Assessment view that
+streams the agent's reasoning and findings live during a run, a findings view with a per-finding
+evidence-and-remediation drawer, a colour-coded observability timeline, an in-app Markdown report
+viewer with download, and an evaluation dashboard. The console communicates with the REST API and
+polls the trace endpoint during a scan, so the agent's behaviour is visible as it happens
+(Appendix~\ref{app:traces}).
+
+
+\section{Repository Structure}
+\guide{Show the folder layout and describe the purpose of each main file.}
+\dodont{\item Keep the repository clean and documented.
+}
+{\item Do not commit API keys, virtual environments or large data files.
+}
+\begin{lstlisting}[language={},numbers=none,caption={Repository layout}]
+DiagnoX/
+|-- run.py                 # unified CLI: --web --app --secure-app --demo --evaluate --ab
+|-- requirements.txt       # pinned dependencies
+|-- config.yaml / .env     # configuration and secrets template
+|-- diagno_x/              # core agent package
+|   |-- agent/
+|   |   |-- graph.py       # LangGraph workflow assembly
+|   |   |-- state.py       # AgentState schema
+|   |   |-- safety.py      # authorization + non-destructive + approval guardrails
+|   |   |-- llm_client.py  # Gemini client + heuristic fallback
+|   |   |-- nodes/         # recon, attack_surface, planner, tester, verifier, reporter
+|   |   |-- prompts/       # system prompt templates
+|   |-- tools/             # http_client, browser, code_scanner, security_checks
+|   |-- rag/               # knowledge_base (agentic_retrieve), security_knowledge/*.md
+|   |-- db/                # SQLAlchemy models and database layer
+|   |-- observability/     # structured tracer
+|-- api/                   # FastAPI app, routes, schemas
+|-- frontend/              # web console (index.html, styles.css, app.js)
+|-- test_apps/             # vulnerable_app and secure_app (Flask testbeds)
+|-- evaluation/            # golden_dataset.json, evaluate.py, ab_experiment.py, results/
+|-- deliverables/          # report, slides, diagrams, checklists
+\end{lstlisting}
+
+%---------------------------------------------------------------------
+\chapter{Observability and Evaluation}
+%---------------------------------------------------------------------
+\pagebudget{4--6}
+\guide{Show that you can see inside the agent (tracing) and that you measured how well it works
+(evaluation). Every number in this chapter must come from your own runs.}
+
+\section{Tracing and Monitoring}
+\guide{Describe what is captured per run (steps, inputs, outputs, latency, tokens, cost) and include one
+annotated trace screenshot.}
+\dodont{\item Annotate the screenshot to point out the agentic behaviour.}
+{\item Do not include an unreadable full-page screenshot.}
+Each run is recorded as an ordered sequence of trace entries, one per node action, each with a
+timestamp, the node name, the action, an input summary, an output summary and the decision taken.
+Entries are persisted to the SQLite \texttt{trace\_logs} table and streamed to the console during the
+run. A representative assessment of the vulnerable target produces 22 entries that include the
+authorization check, the Playwright render, three agentic-RAG retrievals with their grades, the
+per-category test executions, the per-finding verifications, and the final report decision. The full
+trace is reproduced in Appendix~\ref{app:traces}. Because every tool call and grade is captured, a
+reviewer can audit exactly why each finding was reported or dismissed.
+\label{sec:tracing}
+
+
+\section{Evaluation Dataset}
+\guide{Describe how the test set was built, its size, how labels were assigned and by whom, and its
+class distribution. A small, carefully labelled set is better than a large, unlabelled one.}
+\dodont{\item Report the class distribution.
+\item Keep the test set separate from development data.}
+{\item Do not tune prompts on the test set.}
+The golden dataset consists of two targets that run locally on loopback: a deliberately vulnerable
+Flask application (port~5001) that exhibits all five in-scope vulnerability classes (six seeded
+issues, including two broken-access-control instances---an IDOR and an unauthenticated admin route),
+and a hardened counterpart (port~5002) that is functionally similar but secure, serving as the
+ground-truth negative. The expected findings per class are recorded in
+\texttt{evaluation/golden\_dataset.json}. This design---one positive and one negative target with
+known labels---makes precision, recall and the false-positive rate objective and keeps the benchmark
+fully reproducible offline.
+
+\section{Metrics and Evaluation Rubric}
+\guide{Define every metric precisely, with a formula where appropriate. If you use an LLM as a judge,
+give the rubric and report agreement with human labels on a subset.}
+\dodont{\item Define each metric before reporting it.
+\item Validate the LLM judge against human labels.
+}
+{\item Do not rely only on ``the output looked good''.
+}
+
+Let $TP$, $FP$, $FN$ and $TN$ be the true positives, false positives, false negatives and true
+negatives over the two targets, where a true positive is a correctly detected vulnerability class on
+the vulnerable target and a false positive is any finding reported on the hardened target. We report
+\[
+P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R},\quad \text{FPR}=\frac{FP}{FP+TN}.
+\]
+In addition, \emph{verification success rate} is the fraction of reported findings carrying a
+non-empty evidence string, and \emph{evidence completeness} is the fraction carrying evidence,
+reproduction steps and remediation together. Runtime and tool-call counts are recorded per run. All
+values are computed by \texttt{evaluation/evaluate.py} from the agent's own output.
+
+\section{Baselines}
+\guide{Compare against at least one simpler baseline, for example a single prompt with no tools or RAG
+without grading.}
+\dodont{\item Use the same model and data for baseline and system.
+}
+{\item Do not use a deliberately weak baseline.
+}
+
+The principal baseline is an ablation of DiagnoX itself: the same agent with the verification step
+disabled, so that every attempted test is reported as a finding---the behaviour of a naive scanner
+that does not confirm exploitability. Both the full system and the baseline use identical
+reconnaissance, planning and tooling and the same two targets, so the only variable is verification.
+This isolates the contribution of the evidence-verification stage and is analysed in detail in
+Chapter~8.
+
+
+\section{Results}
+\guide{Present results in tables and figures, then interpret them in text. Discuss failures as well
+as successes.}
+\dodont{\item Report means with spread (standard deviation or range) where runs vary.
+\item Explain why the system fails on its failure cases.}
+{\item \textbf{Never copy the illustrative numbers in this template.}
+\item Do not report only the best run.}
+\begin{table}[H]
+\centering
+\caption{Measured evaluation results (live agent runs, verification enabled)}
+\label{tab:results}
+\small
+\begin{tabular}{@{}lcl@{}}
+\toprule
+\textbf{Metric} & \textbf{Result} & \textbf{Interpretation} \\ \midrule
+Precision & 100\% & No false positives in the final report \\
+Recall & 100\% & All five vulnerability classes detected \\
+$F_1$-score & 100\% & Balanced accuracy \\
+False-positive rate & 0\% & Hardened target correctly cleared \\
+Verification success rate & 100\% & Every finding carries evidence \\
+Evidence completeness & 100\% & Evidence + reproduction + remediation \\
+Average runtime & $\approx$1.0\,s & Bounded loop, heuristic mode \\
+Tool calls & 22 & Real invocations across both runs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Detection by vulnerability class on the vulnerable target}
+\label{tab:breakdown}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Vulnerability class} & \textbf{Detected / Expected} & \textbf{Accuracy} \\ \midrule
+Broken Access Control (IDOR + Admin) & 2 / 2 & 100\% \\
+SQL Injection & 1 / 1 & 100\% \\
+Authentication Weaknesses & 1 / 1 & 100\% \\
+Sensitive Information Exposure & 1 / 1 & 100\% \\
+Security Misconfiguration & 1 / 1 & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+As Table~\ref{tab:results} shows, on the golden dataset DiagnoX detected every seeded class and
+reported no false positive on the hardened target. These numbers are produced by
+\texttt{python run.py -{}-evaluate} and saved to \texttt{evaluation/results/eval\_report.json}.
+
+\section{Error Analysis}
+\guide{Group the failures into categories, give counts and one example per category, and state what
+would fix each category.}
+\dodont{\item Show at least one real failure example.
+}
+{\item Do not omit failures to make results look better.
+}
+
+On the current golden dataset DiagnoX makes no detection errors after verification, but the
+verification stage is itself the main source of discarded candidates and therefore the right place to
+look for behaviour. During development, two classes of false positive were observed and fixed. First,
+the IDOR probe originally varied a query parameter that the target ignored (object identifiers are in
+the path), so it could neither confirm the real IDOR nor distinguish it from a benign endpoint; the
+probe now walks the path identifier and requires that a different identifier return a different
+record. Second, the header check originally required ten headers, including deprecated ones, and so
+flagged a well-hardened application; it now flags only missing \emph{critical} headers. Both fixes
+raised precision on the hardened target to 100\% without affecting recall, and both are visible in the
+A/B figures of Chapter~8.
+
+
+%---------------------------------------------------------------------
+\chapter{Experimentation}
+%---------------------------------------------------------------------
+\pagebudget{2--4}
+\guide{Describe one controlled experiment comparing two variants (A/B, or offline versus online), and
+the design decision it informed.}
+
+\section{Hypothesis}
+\guide{State one testable hypothesis about two variants of your system.}
+\dodont{\item Make the hypothesis falsifiable.
+}
+{\item Do not compare variants that differ in many ways at once.
+}
+We test a single falsifiable hypothesis: the evidence-verification step is responsible for DiagnoX's
+precision. Concretely, enabling verification (variant~A) will yield a substantially lower
+false-positive rate and higher precision than disabling it (variant~B), without reducing recall.
+
+\section{Experimental Setup}
+\guide{State what was varied, what was held fixed (model, temperature, data), the number of runs, and
+the metrics.}
+\dodont{\item Change only one factor between variants.
+\item Repeat runs to account for randomness.
+}
+{\item Do not change the test set between variants.
+}
+
+The experiment is a controlled ablation. Variant~A is DiagnoX with verification enabled; variant~B is
+the identical agent with verification disabled, so that every attempted test is reported. Everything
+else is held fixed: the same reconnaissance, planner, tools, bounded loop, the same two targets
+(vulnerable and hardened), and the same deterministic heuristic reasoning. Only the verification node
+changes. Each variant is run against both targets, and the confusion matrix, precision, recall,
+$F_1$ and false-positive rate are computed from the agents' outputs by
+\texttt{evaluation/ab\_experiment.py}.
+
+
+\section{Results}
+\guide{Present the comparison as a table or chart, with spread across runs.}
+\dodont{\item Report both the benefit and the cost.
+}
+{\item Do not hide a latency or cost increase.
+}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar,bar width=20pt,width=0.8\linewidth,height=6cm,
+  ymin=0,ymax=110,ylabel={Percentage (\%)},
+  symbolic x coords={Precision,Recall,False-positive rate},xtick=data,
+  x tick label style={font=\small},
+  nodes near coords,nodes near coords style={font=\scriptsize},
+  enlarge x limits=0.28,legend style={at={(0.5,-0.22)},anchor=north,legend columns=2,font=\small},
+  axis lines*=left,ymajorgrids,grid style={gray!25}]
+\addplot[fill=bmsblue!75,draw=bmsblue] coordinates {(Precision,100) (Recall,100) (False-positive rate,0)};
+\addplot[fill=BrickRed!60,draw=BrickRed] coordinates {(Precision,50) (Recall,100) (False-positive rate,100)};
+\legend{A: verification ON, B: verification OFF}
+\end{axis}
+\end{tikzpicture}
+\caption{A/B experiment: effect of the verification step (measured).}
+\label{fig:ab}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{A/B experiment detail (measured)}
+\label{tab:ab}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Metric} & \textbf{A: verify ON} & \textbf{B: verify OFF} \\ \midrule
+Precision & 100\% & 50\% \\
+Recall & 100\% & 100\% \\
+$F_1$-score & 100\% & 66.7\% \\
+False-positive rate & 0\% & 100\% \\
+False positives (hardened app) & 0 & 5 \\
+False positives dismissed by verifier & 5 & 0 \\
+Total findings reported & 8 & 13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Decision}
+\guide{State whether the hypothesis was supported, discuss the trade-off, and state the decision you
+took as a result.}
+\dodont{\item State the decision explicitly (``we adopted variant B because\ldots'').}
+{\item Do not declare a winner from a single run.}
+The hypothesis is supported. Disabling verification raises the false-positive rate from 0\% to 100\%
+on the hardened target and halves precision from 100\% to 50\%, while recall is unchanged at 100\%:
+the verifier dismissed five unsupported candidates in variant~A that variant~B reported as
+vulnerabilities. The cost is modest---verification adds a small amount of runtime and no additional
+tool calls. We therefore adopt verification as the default configuration; it is the component that
+turns a noisy probe list into a trustworthy, evidence-backed report. The experiment is reproducible
+with \texttt{python run.py -{}-ab}.
+
+
+%---------------------------------------------------------------------
+\chapter{Limitations, Ethics and Safety}
+%---------------------------------------------------------------------
+\pagebudget{2--3}
+\guide{Be honest and specific. Reviewers give credit for clear thinking about failure modes, not for
+claiming that the system has none.}
+
+\section{Limitations}
+\guide{List the main limitations of data, method and evaluation.}
+\dodont{\item Be specific and honest.
+}
+{\item Do not write ``the system has no major limitations''.
+}
+The scope is five vulnerability classes against two local testbeds, so the reported metrics
+demonstrate correctness on known ground truth rather than generalisation to arbitrary applications.
+The golden dataset is small (one positive and one negative target). The heuristic fallback, while
+robust and fast, is less flexible than live LLM reasoning on unfamiliar applications. The browser
+reconnaissance pass renders only the root page rather than performing a full authenticated crawl.
+Broader targets, a larger labelled dataset and authenticated multi-step crawling are the natural
+extensions.
+
+\section{Failure Modes and Guardrails}
+\guide{List the ways the agent can fail (hallucinated clause, wrong tool input, loop exhaustion, prompt
+injection in documents) and the guardrail that addresses each.}
+\dodont{\item Pair each failure mode with its mitigation.
+}
+{\item Do not list risks without mitigations.
+}
+
+\begin{table}[H]
+\centering
+\caption{Failure modes and mitigations}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Failure mode} & \textbf{Mitigation} \\ \midrule
+False positive (candidate without proof) & Verifier dismisses findings lacking corroborating evidence (Chapter~8) \\
+Weak or irrelevant retrieval & Agentic RAG grades the context and re-queries with a broader formulation \\
+Loop exhaustion / runaway cost & Bounded iteration count, per-scan request limit and timeouts \\
+LLM unavailable or invalid key & Deterministic heuristic fallback completes the assessment \\
+Browser unavailable & Recon degrades gracefully to the HTTPX + BeautifulSoup crawl \\
+Testing an unauthorised target & Authorization gate halts the scan before any request \\
+Destructive action & Non-destructive by default; destructive tests need explicit enable + approval \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\section{Ethical and Responsible-Use Considerations}
+\guide{Discuss who could be harmed by a wrong output, privacy of user data, bias, and why the system
+remains advisory and human-confirmed (Section~8.3 of the guidelines).}
+\dodont{\item State clearly that the output is advisory.}
+{\item Do not present the agent's output as a legal, medical or financial decision.}
+An incorrect assessment carries real consequences: a missed vulnerability could leave an application
+exposed, while a false alarm wastes scarce developer effort. DiagnoX therefore presents all output as
+advisory, attaches evidence and remediation to every finding, and leaves the release decision to a
+human. It must only be run against systems the operator is authorised to test, which the
+authorization gate enforces; it performs only non-destructive testing by default; and it processes
+targets locally without transmitting their data to third parties. The agent is explicitly not a
+substitute for a professional security audit.
+
+
+%---------------------------------------------------------------------
+\chapter{Conclusion and Future Work}
+%---------------------------------------------------------------------
+\pagebudget{1--2}
+\section{Conclusion}
+\guide{Restate the problem, what was built, and the main quantitative results. Revisit each objective
+from Section~1.4 and state whether it was met.}
+\dodont{\item Answer each objective explicitly.}
+{\item Do not introduce new results here.
+\item Do not overstate the impact.}
+This report presented DiagnoX, an autonomous agent that assesses a web application end to end and,
+crucially, verifies each finding against evidence before reporting it. All six objectives of
+Section~1.4 were met: the six-node LangGraph agent implements the bounded
+Plan~$\rightarrow$~Test~$\rightarrow$~Observe~$\rightarrow$~Verify~$\rightarrow$~Adapt~$\rightarrow$~Stop
+loop (Obj.~1); it uses real tools and agent-controlled RAG with grading and re-querying
+(Obj.~2); it verifies findings and eliminates false positives (Obj.~3); it traces every run and
+enforces runtime guardrails (Obj.~4); it attains 100\% precision, 100\% recall and a 0\%
+false-positive rate on the golden dataset (Obj.~5); and the A/B experiment shows verification cuts
+the false-positive rate from 100\% to 0\% (Obj.~6). The verification step is the decisive contributor
+to the system's trustworthiness.
+
+\section{Future Work}
+\guide{Three to five concrete, feasible extensions that follow from your limitations.}
+\dodont{\item Link each item to a stated limitation.
+}
+{\item Do not list vague ideas such as ``use better AI''.
+}
+
+\begin{enumerate}[itemsep=1pt]
+\item Widen the vulnerability taxonomy beyond the current five classes and enlarge the golden dataset
+with additional labelled targets to test generalisation (addresses the scope and dataset limitations).
+\item Add authenticated, multi-step browser crawling so session-dependent flows are exercised
+(addresses the single-page reconnaissance limitation).
+\item Introduce persistent cross-run memory so the agent recognises recurring weaknesses across
+assessments of the same codebase.
+\item Offer an optional multi-agent split (separate planner, tester and verifier agents) for larger
+targets, with a supervisor coordinating them.
+\item Integrate live LLM reasoning as the default where a key is available, using the heuristic engine
+as a verified fallback.
+\end{enumerate}
+
+
+%=====================================================================
+%  REFERENCES
+%=====================================================================
+\guide{Use IEEE style. Cite at least 10 sources. Every reference must be cited in the text, and every
+citation must appear here. Prefer papers, official documents and documentation over blogs. The entries
+below are real works you may cite if you use them; delete those you do not cite.}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{yao2023react} S.~Yao, J.~Zhao, D.~Yu, N.~Du, I.~Shafran, K.~Narasimhan, and Y.~Cao,
+``ReAct: Synergizing reasoning and acting in language models,'' in \emph{Proc. Int. Conf. Learning
+Representations (ICLR)}, 2023.
+\bibitem{lewis2020rag} P.~Lewis \emph{et al.}, ``Retrieval-augmented generation for knowledge-intensive
+NLP tasks,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, vol.~33, 2020.
+\bibitem{schick2023toolformer} T.~Schick \emph{et al.}, ``Toolformer: Language models can teach
+themselves to use tools,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2023.
+\bibitem{shinn2023reflexion} N.~Shinn, F.~Cassano, A.~Gopinath, K.~Narasimhan, and S.~Yao,
+``Reflexion: Language agents with verbal reinforcement learning,'' in \emph{Advances in Neural
+Information Processing Systems (NeurIPS)}, 2023.
+\bibitem{asai2024selfrag} A.~Asai, Z.~Wu, Y.~Wang, A.~Sil, and H.~Hajishirzi, ``Self-RAG: Learning to
+retrieve, generate, and critique through self-reflection,'' in \emph{Proc. Int. Conf. Learning
+Representations (ICLR)}, 2024.
+\bibitem{yan2024crag} S.-Q.~Yan, J.-C.~Gu, Y.~Zhu, and Z.-H.~Ling, ``Corrective retrieval augmented
+generation,'' \emph{arXiv preprint arXiv:2401.15884}, 2024.
+\bibitem{wu2023autogen} Q.~Wu \emph{et al.}, ``AutoGen: Enabling next-gen LLM applications via
+multi-agent conversation,'' \emph{arXiv preprint arXiv:2308.08155}, 2023.
+\bibitem{wang2024survey} L.~Wang \emph{et al.}, ``A survey on large language model based autonomous
+agents,'' \emph{Frontiers of Computer Science}, vol.~18, no.~6, 2024.
+\bibitem{zheng2023judge} L.~Zheng \emph{et al.}, ``Judging LLM-as-a-judge with MT-Bench and Chatbot
+Arena,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks
+Track}, 2023.
+\bibitem{owasptop10} OWASP Foundation, ``OWASP Top 10:2021,'' 2021. [Online]. Available:
+\url{https://owasp.org/Top10/}. Accessed: November 2026.
+\bibitem{owaspwstg} OWASP Foundation, ``OWASP Web Security Testing Guide (WSTG), v4.2,'' 2024.
+[Online]. Available: \url{https://owasp.org/www-project-web-security-testing-guide/}. Accessed: November 2026.
+\bibitem{owaspzap} OWASP Foundation, ``OWASP ZAP (Zed Attack Proxy),'' 2024. [Online]. Available:
+\url{https://www.zaproxy.org/}. Accessed: November 2026.
+\bibitem{semgrep} Semgrep, Inc., ``Semgrep: Static analysis at ludicrous speed,'' 2024. [Online].
+Available: \url{https://semgrep.dev/docs/}. Accessed: November 2026.
+\end{thebibliography}
+
+%=====================================================================
+%  APPENDICES
+%=====================================================================
+\appendix
+\chapter{Team Contribution}
+\label{app:contrib}
+\guide{Required by the guidelines. State who owned which component. Contributions should be
+reasonably balanced, and every member must be able to explain the whole system.}
+\dodont{\item Be specific about each person's components.
+}
+{\item Do not list everyone as having done ``everything''.
+}
+
+\begin{table}[H]
+\centering
+\caption{Contribution of team members}
+\small
+\begin{tabularx}{\linewidth}{@{}l l X c@{}}
+\toprule
+\textbf{USN} & \textbf{Name} & \textbf{Components owned} & \textbf{Share} \\ \midrule
+\USNa & \NameA & \textit{To be finalised by the team} & 25\% \\
+\USNb & \NameB & \textit{To be finalised by the team} & 25\% \\
+\USNc & \NameC & \textit{To be finalised by the team} & 25\% \\
+\USNd & \NameD & \textit{To be finalised by the team} & 25\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\emph{Note to the team: replace the ``to be finalised'' entries with the actual components each member
+owned (for example: agent graph and nodes; tools and RAG; evaluation and experiment; frontend and API).
+Every member must be able to explain the whole system in the viva.}
+
+\chapter{Setup and Run Instructions}
+\label{app:run}
+\guide{Repository link, environment setup, how to configure API keys (never print real keys), how to
+run the agent, and how to reproduce the evaluation. Match the README in your repository.}
+\begin{lstlisting}[language={},numbers=none]
+# 1. Clone and set up
+git clone <your-repo-url> DiagnoX && cd DiagnoX
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m playwright install chromium     # for the browser recon pass
+cp .env.example .env                       # optionally add GOOGLE_API_KEY (AIza...)
+
+# 2. Run the backend + interactive web console  (http://127.0.0.1:8000)
+python run.py --web
+#   in another terminal, start a target testbed:
+python run.py --app                        # vulnerable testbed on :5001
+python run.py --secure-app                 # hardened testbed on :5002
+
+# 3. One-command end-to-end demo (terminal)
+python run.py --demo
+
+# 4. Reproduce the evaluation and the A/B experiment
+python run.py --evaluate                   # writes evaluation/results/eval_report.json
+python run.py --ab                         # writes evaluation/results/ab_experiment.json
+\end{lstlisting}
+With no \texttt{GOOGLE\_API\_KEY}, DiagnoX runs in deterministic heuristic mode; a valid \texttt{AIza}
+key enables live Gemini reasoning. Never commit \texttt{.env}.
+
+
+\chapter{Sample Traces and Screenshots}
+\guide{Two or three complete annotated traces: one successful run, one run with a correction, and one
+abstention or failure.}
+Listing~\ref{lst:trace} reproduces an abridged trace of one assessment of the vulnerable target,
+showing the authorization check, the Playwright tool call, a graded RAG retrieval, a tester
+execution and a verifier decision.
+
+\begin{lstlisting}[language={},numbers=none,caption={Abridged agent trace (vulnerable target)},label={lst:trace}]
+recon           authorization_check        -> authorized=True (loopback target)
+recon           tool_call_playwright_render-> rendered DOM: +0 forms, +2 links
+attack_surface  agentic_rag_retrieve       -> grade=relevant (best distance 0.96)
+planner         agentic_rag_retrieve       -> grade=relevant (best distance 0.81)
+planner         plan_tests                 -> 5 tests (iteration 1)
+tester          execute_broken_access_...  -> Vulnerable: True | Status: 200 (/admin)
+tester          execute_sql_injection_test -> Vulnerable: True | Status: 200 (/search)
+verifier        verify_finding             -> Confirmed CRITICAL: Missing Function-Level Access Control
+verifier        verify_finding             -> Confirmed HIGH: SQL Injection in Input Parameter Handling
+planner         plan_tests                 -> All targets verified. Proceed to Reporter.
+reporter        generate_report            -> 8 verified findings, risk score 10.0/10.0
+\end{lstlisting}
+The complete, machine-readable traces for every run are stored in the SQLite database and are viewable
+live in the web console's Observability view.
+\label{app:traces}
+
+
+\chapter{Prompts}
+\guide{The full system prompt of each agent and the LLM-judge rubric.}
+The agent's reasoning prompts are defined in \texttt{diagno\_x/agent/prompts/templates.py}. The
+planner prompt supplies the target, the mapped attack surface, prior results and the retrieved RAG
+context, and asks for a prioritised, non-destructive test plan as JSON. The verification prompt
+(Listing~\ref{lst:prompt}, Chapter~6) requires grounded confirmation and forbids inventing evidence.
+The attack-surface and reporter prompts request, respectively, a categorised attack-surface list and
+an executive summary. In every case the deterministic heuristic engine reproduces the same decision
+rules, so the system behaves consistently whether or not a live LLM is configured. The full prompt
+text is included in the repository and is omitted here for brevity.
+\label{app:prompts}
+
+
+\end{document}

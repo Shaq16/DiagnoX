@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DiagnoX — Autonomous Security Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%230b0b0d'/><path d='M16 4 L26 9 V17 C26 23 21 27 16 28 C11 27 6 23 6 17 V9 Z' fill='none' stroke='%235eead4' stroke-width='2'/></svg>" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M12 2.5 19.5 6v5c0 4.5-3.2 7.8-7.5 9-4.3-1.2-7.5-4.5-7.5-9V6Z"/>
+            <path d="M9 12l2 2 4-4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">DiagnoX</div>
+          <div class="brand-sub">Security Agent</div>
+        </div>
+      </div>
+
+      <div class="status-pill" id="backendStatus">
+        <span class="dot dot-idle"></span><span class="status-label">Checking engine</span>
+      </div>
+
+      <div class="nav-label">Console</div>
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-view="overview">
+          <svg viewBox="0 0 24 24" class="nav-ico"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Overview</button>
+        <button class="nav-item" data-view="assess">
+          <svg viewBox="0 0 24 24" class="nav-ico"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          Launch Assessment</button>
+        <button class="nav-item" data-view="findings">
+          <svg viewBox="0 0 24 24" class="nav-ico"><path d="M4 22V4h12l-2 4 2 4H6"/><line x1="4" y1="22" x2="4" y2="14"/></svg>
+          Findings</button>
+        <button class="nav-item" data-view="traces">
+          <svg viewBox="0 0 24 24" class="nav-ico"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v5h-5"/></svg>
+          Observability</button>
+        <button class="nav-item" data-view="report">
+          <svg viewBox="0 0 24 24" class="nav-ico"><path d="M6 2h8l4 4v16H6z"/><path d="M14 2v4h4"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+          Audit Report</button>
+        <button class="nav-item" data-view="eval">
+          <svg viewBox="0 0 24 24" class="nav-ico"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>
+          Evaluation</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sf-head">Project</div>
+        <div class="sf-body">
+          BMS College of Engineering<br />
+          CSE (Data Science) · Sem VII<br />
+          Agentic AI · 26CD7PEAAI
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a9 9 0 1 0 9 9c-5 0-9-4-9-9Z"/></svg>
+          <span>Theme</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-text">
+          <h1 id="viewTitle">Security Assessment Posture</h1>
+          <p id="viewSubtitle" class="muted">Autonomous, evidence-backed vulnerability discovery and verification.</p>
+        </div>
+        <button class="btn btn-primary" id="quickScanBtn">New Assessment</button>
+      </header>
+
+      <section class="view" id="view-root"></section>
+    </main>
+  </div>
+
+  <!-- Finding detail drawer -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="drawer" id="drawer"></aside>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

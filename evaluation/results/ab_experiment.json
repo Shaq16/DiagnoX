@@ -1,0 +1,80 @@
+{
+  "experiment": "verification_on_vs_off",
+  "variant_A_verification_on": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "total_findings": 8,
+    "avg_runtime": 0.81,
+    "tool_calls": 22,
+    "fp_dismissed": 5,
+    "_vuln": {
+      "findings": 8,
+      "categories": [
+        "auth_weaknesses",
+        "broken_access_control",
+        "info_exposure",
+        "security_misconfiguration",
+        "sql_injection"
+      ],
+      "tests_attempted": 8,
+      "runtime": 0.95,
+      "tool_calls": 13,
+      "false_positives_dismissed": 0
+    },
+    "_secure": {
+      "findings": 0,
+      "categories": [],
+      "tests_attempted": 5,
+      "runtime": 0.67,
+      "tool_calls": 9,
+      "false_positives_dismissed": 5
+    }
+  },
+  "variant_B_verification_off": {
+    "tp": 5,
+    "fp": 5,
+    "fn": 0,
+    "tn": 0,
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.667,
+    "fpr": 1.0,
+    "total_findings": 13,
+    "avg_runtime": 0.77,
+    "tool_calls": 22,
+    "fp_dismissed": 0,
+    "_vuln": {
+      "findings": 8,
+      "categories": [
+        "auth_weaknesses",
+        "broken_access_control",
+        "info_exposure",
+        "security_misconfiguration",
+        "sql_injection"
+      ],
+      "tests_attempted": 8,
+      "runtime": 0.87,
+      "tool_calls": 13,
+      "false_positives_dismissed": 0
+    },
+    "_secure": {
+      "findings": 5,
+      "categories": [
+        "broken_access_control",
+        "security_misconfiguration",
+        "sql_injection"
+      ],
+      "tests_attempted": 5,
+      "runtime": 0.66,
+      "tool_calls": 9,
+      "false_positives_dismissed": 0
+    }
+  },
+  "decision": "Decision: Variant A (verification ON) is retained. It reduced the false-positive rate from 100.0% to 0.0% and raised precision from 50.0% to 100.0% while preserving recall (100.0%). The agentic verification step is therefore the component that makes the findings trustworthy, at a modest runtime cost."
+}

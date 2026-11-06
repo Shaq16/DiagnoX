@@ -1,0 +1,334 @@
+% ============================================================
+%  DiagnoX --- Review 4 presentation (LaTeX Beamer)
+%  Clean academic style: BMS-blue on white, no neon.
+%  Compile:  tectonic main.tex   (or pdflatex main.tex x2)
+% ============================================================
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+% ---- Restrained palette (no neon) ----
+\definecolor{bmsblue}{RGB}{0,51,102}
+\definecolor{bmsgray}{RGB}{90,100,115}
+\definecolor{softblue}{RGB}{232,240,252}
+\definecolor{softgreen}{RGB}{233,243,236}
+\definecolor{softred}{RGB}{250,236,236}
+\definecolor{okgreen}{RGB}{33,110,70}
+\definecolor{warnred}{RGB}{150,40,40}
+\colorlet{ForestGreen}{okgreen}
+\colorlet{BrickRed}{warnred}
+\colorlet{guidebg}{softblue}
+\colorlet{dobg}{softgreen}
+\colorlet{dontbg}{softred}
+
+% ---- Clean theme ----
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{structure}{fg=bmsblue}
+\setbeamercolor{frametitle}{fg=bmsblue}
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamercolor{block title}{fg=white,bg=bmsblue}
+\setbeamercolor{block body}{fg=black,bg=bmsblue!6}
+\setbeamercolor{itemize item}{fg=bmsblue}
+\setbeamercolor{itemize subitem}{fg=bmsgray}
+\setbeamertemplate{itemize item}[circle]
+\setbeamertemplate{itemize subitem}[triangle]
+
+% frame title with a thin rule
+\setbeamertemplate{frametitle}{%
+  \vskip6pt\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}%
+  \insertframetitle\par\vskip2pt{\color{bmsblue}\hrule height 1pt}\vskip-2pt}
+
+% minimal footline
+\setbeamertemplate{footline}{%
+  \hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.2ex,leftskip=1em,rightskip=1em]{}%
+  {\color{bmsgray}\scriptsize DiagnoX \textbullet\ Agentic AI (26CD7PEAAI), BMSCE%
+  \hfill \insertframenumber/\inserttotalframenumber}%
+  \end{beamercolorbox}}}
+
+\title{\textbf{DiagnoX}}
+\subtitle{An Autonomous Agent for End-to-End Security Assessment\\ and Vulnerability Verification of Web Applications}
+\date{Review 4 --- Final System, Experiment \& Report}
+
+\begin{document}
+
+% ---- Title ----
+\begin{frame}[plain]
+  \centering
+  \includegraphics[width=1.35cm]{logo.png}\\[4pt]
+  {\footnotesize B.M.S. College of Engineering \textbullet\ CSE (Data Science), Sem VII}\\[9pt]
+  {\color{bmsblue}\rule{0.55\textwidth}{1pt}}\\[6pt]
+  {\Huge\bfseries\color{bmsblue} DiagnoX}\\[6pt]
+  {\small An Autonomous Agent for End-to-End Security Assessment\\ and Vulnerability Verification of Web Applications}\\[5pt]
+  {\color{bmsblue}\rule{0.55\textwidth}{1pt}}\\[10pt]
+  {\footnotesize\bfseries\color{bmsblue} Team 03}\\[4pt]
+  {\footnotesize
+  \begin{tabular}{@{}r@{\hspace{1em}}l@{}}
+    Hemanth Raj MV & 1BM23CD022\\
+    Kushal KV & 1BM23CD030\\
+    Rohan R & 1BM23CD051\\
+    Shakthi Jashwanth C H & 1BM23CD072\\
+  \end{tabular}}
+  \vfill
+  {\footnotesize Guide: Dr.\ Kalyan N}\\[2pt]
+\end{frame}
+
+% ---- Problem & niche ----
+\begin{frame}{Problem and Niche}
+  \textbf{Sector:} pre-deployment security verification for resource-constrained teams
+  (student, startup, SME) that ship web apps with no dedicated security function.
+  \vspace{4pt}
+  \begin{itemize}
+    \item Conventional DAST scanners produce \emph{unverified}, high-false-positive alerts
+          and no reasoning a non-expert can follow.
+    \item The hard, expensive step is not finding candidates --- it is \emph{confirming}
+          which are real, with evidence, and explaining the fix.
+  \end{itemize}
+  \vspace{4pt}
+  \begin{block}{The one decision the agent supports}
+    For each candidate weakness: \emph{is it a verified vulnerability --- and if so,
+    what is its severity and remediation?} \; (advisory; a human owns the release decision)
+  \end{block}
+\end{frame}
+
+% ---- Why agentic ----
+\begin{frame}{Why an Agent (not a script or one prompt)}
+  \begin{itemize}
+    \item \textbf{Multi-step:} crawl $\to$ map $\to$ plan $\to$ test $\to$ verify $\to$ adapt.
+    \item \textbf{Multiple knowledge sources:} the target's live behaviour \emph{and} a security knowledge base.
+    \item \textbf{Needs tools:} a prompt cannot execute HTTP probes or confirm an IDOR.
+    \item \textbf{Only valuable if grounded:} every finding must be backed by evidence.
+  \end{itemize}
+  \vspace{6pt}
+  \centering
+  \scriptsize
+  \begin{tikzpicture}[node distance=5mm,font=\scriptsize,
+    b/.style={draw=bmsblue,fill=guidebg,rounded corners,inner sep=3pt,minimum height=6mm}]
+    \node[b](a){Plan}; \node[b,right=of a](c){Test}; \node[b,right=of c](d){Observe};
+    \node[b,right=of d](e){Verify}; \node[b,right=of e](f){Adapt}; \node[b,right=of f](g){Stop};
+    \foreach \x/\y in {a/c,c/d,d/e,e/f,f/g}{\draw[-{Latex[length=1.5mm]},bmsblue](\x)--(\y);}
+    \draw[-{Latex[length=1.5mm]},bmsblue,dashed] (f) to[bend left=35] (c);
+  \end{tikzpicture}
+\end{frame}
+
+% ---- Architecture ----
+\begin{frame}{System Architecture}
+  \centering
+  \begin{tikzpicture}[
+    font=\scriptsize,>={Stealth[length=1.6mm]},
+    agent/.style={draw=bmsblue,line width=0.6pt,fill=guidebg,rounded corners,minimum width=1.9cm,minimum height=0.68cm,align=center},
+    tool/.style={draw=ForestGreen,line width=0.6pt,fill=dobg,rounded corners,minimum width=2.1cm,minimum height=0.75cm,align=center},
+    store/.style={draw=bmsgray,fill=black!4,cylinder,shape border rotate=90,aspect=0.22,minimum width=1.7cm,minimum height=0.82cm,align=center},
+    arr/.style={->,semithick},
+    darr/.style={->,semithick,draw=ForestGreen,dashed}]
+    % API row
+    \node[agent](ui){Web Console};
+    \node[agent,right=1.8cm of ui](api){FastAPI REST};
+    \draw[arr](ui)--(api);
+    % agent row 1 (gap for label)
+    \node[agent,below=1.25cm of ui](recon){1. Recon};
+    \node[agent,right=0.8cm of recon](surf){2. Attack\\Surface};
+    \node[agent,right=0.8cm of surf](plan){3. Planner};
+    \node[agent,right=0.8cm of plan](test){4. Tester};
+    % agent row 2
+    \node[agent,below=0.95cm of test](ver){5. Verifier};
+    \node[agent,left=0.8cm of ver](rep){6. Reporter};
+    \draw[arr](api.south)--(api.south|-plan.north) node[midway,right,font=\tiny]{invoke};
+    \draw[arr](recon)--(surf); \draw[arr](surf)--(plan);
+    \draw[arr](plan)--(test); \draw[arr](test)--(ver); \draw[arr](ver)--(rep);
+    \draw[darr](ver.north west) to[out=150,in=-50] node[midway,above,font=\tiny]{adapt} (plan.south);
+    % resource layer: each store under the node that uses it -> clean vertical arrows
+    \node[tool, below=2.1cm of recon](tools){Tools: HTTPX,\\Playwright,\\Semgrep, Checks};
+    \node[store,below=2.1cm of surf](rag){ChromaDB\\RAG};
+    \node[store,below=2.1cm of plan](out){Reports};
+    \node[store,below=2.1cm of test](db){SQLite\\traces};
+    \draw[darr](recon.south)--(tools.north);
+    \draw[darr](surf.south)--(rag.north);
+    \draw[arr](rep.south)--(out.north);
+    \draw[arr](ver.south)--(db.north);
+    \begin{scope}[on background layer]
+      \node[draw=bmsblue,dashed,rounded corners,fit=(recon)(surf)(plan)(test)(ver)(rep),inner sep=3mm](box){};
+    \end{scope}
+    \node[font=\tiny\itshape,text=bmsblue,fill=white,inner sep=1pt,anchor=west] at ([xshift=2mm]box.north west) {LangGraph agent (bounded loop)};
+  \end{tikzpicture}
+\end{frame}
+
+% ---- Agentic concepts ----
+\begin{frame}{Agentic Concepts --- all five mandatory, demonstrated}
+  \small
+  \begin{tabular}{@{}p{3.1cm}p{8.4cm}@{}}
+    \toprule
+    \textbf{Concept} & \textbf{In DiagnoX}\\
+    \midrule
+    Tool / function use & HTTPX probes, headless Playwright pass, Semgrep/regex scan, security checks\\
+    Agentic RAG & Agent forms query, \emph{grades} relevance, \emph{re-queries} when weak (traced)\\
+    Planning \& reasoning & Explicit bounded loop; skips tested surface; verified results feed next plan\\
+    Observability & Every node, tool call, RAG grade \& decision $\to$ SQLite + live console\\
+    Evaluation & Golden dataset; precision/recall/FPR from live runs\\
+    \midrule
+    Guardrails (bonus) & Authorization gate, non-destructive default, approval for destructive\\
+    Experimentation (bonus) & Controlled A/B study (next slides)\\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% ---- Tools & RAG ----
+\begin{frame}{Real Tools and Agent-Controlled RAG}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Tools (all really executed)}
+      \begin{itemize}\small
+        \item HTTPX: SQLi, IDOR path-walking, headers
+        \item Playwright: headless DOM render in recon
+        \item Semgrep + regex: source analysis
+        \item Security checks: default credentials
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{Agentic RAG (corrective)}
+      \begin{itemize}\small
+        \item Query formed from observed attack surface
+        \item Graded by embedding distance
+        \item Re-queried with broader formulation if weak
+        \item ChromaDB over OWASP knowledge base
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{6pt}
+  \begin{block}{Trace line}
+    \texttt{\scriptsize agentic\_rag\_retrieve \ grade=weak \ requeried=true \ $\to$ keep stronger set}
+  \end{block}
+\end{frame}
+
+% ---- Evaluation ----
+\begin{frame}{Evaluation --- measured on the golden dataset}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \small
+      \begin{tabular}{@{}lc@{}}
+        \toprule
+        \textbf{Metric} & \textbf{Result}\\
+        \midrule
+        Precision & 100\%\\
+        Recall & 100\%\\
+        $F_1$-score & 100\%\\
+        False-positive rate & 0\%\\
+        Verification success & 100\%\\
+        Evidence completeness & 100\%\\
+        Avg runtime & $\approx$1.0\,s\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \textbf{Detection by class}
+      \begin{itemize}\footnotesize
+        \item Broken Access Control (IDOR+Admin) 2/2
+        \item SQL Injection 1/1
+        \item Authentication 1/1
+        \item Sensitive Info Exposure 1/1
+        \item Security Misconfiguration 1/1
+      \end{itemize}
+      \vspace{3pt}
+      {\scriptsize Reproduce: \texttt{python run.py -{}-evaluate}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- A/B experiment ----
+\begin{frame}{Experiment --- does verification matter?}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \begin{axis}[ybar,bar width=10pt,width=\linewidth,height=4.6cm,
+          ymin=0,ymax=115,ylabel={\scriptsize \%},ylabel style={yshift=-8pt},
+          symbolic x coords={Precision,Recall,FPR},xtick=data,
+          x tick label style={font=\scriptsize},y tick label style={font=\scriptsize},
+          nodes near coords,nodes near coords style={font=\tiny},
+          enlarge x limits=0.3,
+          legend style={at={(0.5,-0.22)},anchor=north,legend columns=2,font=\scriptsize},
+          axis lines*=left,ymajorgrids,grid style={black!12}]
+          \addplot[fill=bmsblue!75,draw=bmsblue] coordinates {(Precision,100)(Recall,100)(FPR,0)};
+          \addplot[fill=warnred!55,draw=warnred] coordinates {(Precision,50)(Recall,100)(FPR,100)};
+          \legend{Verify ON, Verify OFF}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small Same agent, same targets; only the verification node changes.
+      \begin{block}{Decision}
+        Keep verification. It cuts FPR \textbf{100\%\,$\to$\,0\%} and raises precision
+        \textbf{50\%\,$\to$\,100\%} with recall unchanged.
+      \end{block}
+      {\scriptsize Reproduce: \texttt{python run.py -{}-ab}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- Working system / demo ----
+\begin{frame}{Working System --- live demo}
+  \begin{itemize}
+    \item \textbf{Launch Assessment:} watch the pipeline, reasoning stream and findings update live.
+    \item \textbf{Findings:} severity, evidence, reproduction steps and remediation (detail drawer).
+    \item \textbf{Observability:} colour-coded trace of every node, tool call and RAG grade.
+    \item \textbf{Audit Report:} prioritised Markdown report, downloadable.
+    \item \textbf{Evaluation dashboard:} the measured metrics above.
+  \end{itemize}
+  \vspace{4pt}
+  \begin{block}{Run it}
+    \texttt{\small python run.py -{}-app} \; (testbed :5001) \quad+\quad
+    \texttt{\small python run.py -{}-web} \; (console :8000)
+  \end{block}
+\end{frame}
+
+% ---- Safety ----
+\begin{frame}{Safety and Ethics --- guardrails enforced at runtime}
+  \begin{itemize}
+    \item \textbf{Authorization gate:} only loopback / allow-listed / acknowledged targets;
+          unauthorized scans halt before any test.
+    \item \textbf{Non-destructive default:} destructive tests skipped unless explicitly enabled;
+          all payloads used are read-only.
+    \item \textbf{Human-approval gate:} destructive actions require recorded approval.
+    \item \textbf{Advisory output:} a human owns the decision; not a substitute for a professional audit.
+  \end{itemize}
+\end{frame}
+
+% ---- Status ----
+\begin{frame}{Review 4 Status}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{\color{okgreen}Done}
+      \begin{itemize}\small
+        \item Complete working system
+        \item Measured evaluation results
+        \item A/B experiment + reasoned decision
+        \item Final report (LaTeX, TikZ, Ch.\ 1--10)
+        \item This presentation
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \textbf{\color{warnred}Before the review}
+      \begin{itemize}\small
+        \item Fill the contribution table
+        \item Rehearse the 5-minute demo
+        \item Keep the repository open and ready
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---- Conclusion ----
+\begin{frame}[plain]
+  \centering
+  \vfill
+  {\Huge\bfseries\color{bmsblue} Thank you}
+  \vfill
+\end{frame}
+
+\end{document}

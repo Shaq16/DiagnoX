@@ -1,0 +1,44 @@
+# DiagnoX - Dependencies
+# Core Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+python-dotenv>=1.0.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+
+# LLM & Agent Orchestration
+langchain>=0.3.0
+langchain-google-genai>=2.0.0
+langgraph>=0.2.0
+google-generativeai>=0.8.0
+
+# Security Tools
+playwright>=1.40.0
+httpx>=0.25.0
+beautifulsoup4>=4.12.0
+
+# RAG & Embeddings
+chromadb>=0.4.0
+
+# Database
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# Utilities
+pyyaml>=6.0
+rich>=13.0.0
+jinja2>=3.1.0
+
+# Test Applications
+flask>=3.0.0
+
+# Evaluation
+scikit-learn>=1.3.0
+tabulate>=0.9.0
+
+# Reporting
+markdown>=3.5.0
+
+
+# Deliverables (PPT generation)
+python-pptx>=0.6.21

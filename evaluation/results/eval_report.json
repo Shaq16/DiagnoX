@@ -1,0 +1,50 @@
+{
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "false_positive_rate": 0.0,
+    "verification_success_rate": 1.0,
+    "evidence_completeness": 1.0
+  },
+  "breakdown": [
+    [
+      "Authentication Weaknesses",
+      "1 / 1",
+      "100%",
+      "Successful login using default credentials 'admin:admin123'"
+    ],
+    [
+      "Broken Access Control (IDOR/Admin)",
+      "2 / 2",
+      "100%",
+      "Resource endpoints return sensitive objects without tenancy "
+    ],
+    [
+      "Sensitive Information Exposure",
+      "1 / 1",
+      "100%",
+      "Exposed application secret keys and runtime environment vari"
+    ],
+    [
+      "Security Misconfiguration",
+      "1 / 1",
+      "100%",
+      "Missing critical security headers: strict-transport-security"
+    ],
+    [
+      "SQL Injection",
+      "1 / 1",
+      "100%",
+      "No indicators; No indicators; Body length changed significan"
+    ]
+  ],
+  "avg_runtime": "1.1s",
+  "confusion_matrix": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "tn": 5
+  },
+  "generated_from": "live agent runs against golden dataset"
+}

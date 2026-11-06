@@ -1,0 +1,21 @@
+"""
+Prompt templates module for DiagnoX.
+"""
+
+from diagno_x.agent.prompts.templates import (
+    PLANNER_SYSTEM_PROMPT,
+    ATTACK_SURFACE_PROMPT,
+    TEST_PLANNING_PROMPT,
+    RESULT_ANALYSIS_PROMPT,
+    VERIFICATION_PROMPT,
+    REPORT_GENERATION_PROMPT,
+)
+
+__all__ = [
+    "PLANNER_SYSTEM_PROMPT",
+    "ATTACK_SURFACE_PROMPT",
+    "TEST_PLANNING_PROMPT",
+    "RESULT_ANALYSIS_PROMPT",
+    "VERIFICATION_PROMPT",
+    "REPORT_GENERATION_PROMPT",
+]
