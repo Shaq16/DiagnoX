@@ -1642,16 +1642,15 @@ reasonably balanced, and every member must be able to explain the whole system.}
 \begin{tabularx}{\linewidth}{@{}l l X c@{}}
 \toprule
 \textbf{USN} & \textbf{Name} & \textbf{Components owned} & \textbf{Share} \\ \midrule
-\USNa & \NameA & \textit{To be finalised by the team} & 25\% \\
-\USNb & \NameB & \textit{To be finalised by the team} & 25\% \\
-\USNc & \NameC & \textit{To be finalised by the team} & 25\% \\
-\USNd & \NameD & \textit{To be finalised by the team} & 25\% \\
+\USNa & \NameA & LangGraph orchestration (graph, agent state), reconnaissance and attack-surface nodes, and the TikZ system-architecture design & 25\% \\
+\USNb & \NameB & Tools layer --- HTTPX client (SQLi/IDOR/header checks), Playwright browser pass, Semgrep/regex code scanner, security checks --- and the tester node & 25\% \\
+\USNc & \NameC & Agentic RAG (ChromaDB knowledge base with relevance grading and re-query), the planner and verifier nodes, and the safety guardrails & 25\% \\
+\USNd & \NameD & FastAPI backend and the interactive web console, SQLite persistence and observability tracing, and the evaluation harness and A/B experiment & 25\% \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\emph{Note to the team: replace the ``to be finalised'' entries with the actual components each member
-owned (for example: agent graph and nodes; tools and RAG; evaluation and experiment; frontend and API).
-Every member must be able to explain the whole system in the viva.}
+All members participated in integration, testing and the preparation of this report, and every member
+is able to explain the whole system.
 
 \chapter{Setup and Run Instructions}
 \label{app:run}

@@ -50,7 +50,11 @@ A single LLM prompt cannot do this: the task is multi-step, needs tools and retr
 | 1BM23CD051 | Rohan R |
 | 1BM23CD072 | Shakthi Jashwanth C H |
 
-*Team Lead and the detailed contribution split to be confirmed and recorded by the team on the Review sheet.*
+**Contribution split (balanced, 25% each):**
+- Hemanth Raj MV (1BM23CD022) — LangGraph orchestration, recon & attack-surface nodes, architecture design
+- Kushal KV (1BM23CD030) — tools layer (HTTPX, Playwright, Semgrep, security checks) & tester node
+- Rohan R (1BM23CD051) — agentic RAG (grading/re-query), planner & verifier nodes, safety guardrails
+- Shakthi Jashwanth C H (1BM23CD072) — FastAPI + web console, SQLite/observability, evaluation & A/B experiment
 
 ---
 
