@@ -1,0 +1,5 @@
+{
+  "range": "<=7.x",
+  "version": "7.9.9",
+  "expected": true
+}

@@ -1,0 +1,6 @@
+{
+  "range": "*",
+  "version": "v1.2.3-foo",
+  "options": true,
+  "expected": false
+}
