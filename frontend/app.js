@@ -508,7 +508,7 @@ function initTheme() {
   $("#themeToggle").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", cur);
-    try { localStorage.setItem("dx-theme", cur); } catch {}
+    try { localStorage.setItem("dx-theme-preference", cur); } catch {}
   });
 }
 
