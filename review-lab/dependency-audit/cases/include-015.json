@@ -1,0 +1,8 @@
+{
+  "range": "*",
+  "version": "v1.2.3",
+  "options": {
+    "loose": 123
+  },
+  "expected": true
+}

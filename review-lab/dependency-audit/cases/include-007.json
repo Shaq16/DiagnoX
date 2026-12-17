@@ -1,0 +1,6 @@
+{
+  "range": "1.2.3pre+asdf - 2.4.3pre+asdf",
+  "version": "1.2.3",
+  "options": true,
+  "expected": true
+}

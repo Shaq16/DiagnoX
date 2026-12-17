@@ -1,0 +1,8 @@
+{
+  "range": "1 - 2",
+  "version": "3.0.0-pre",
+  "options": {
+    "includePrerelease": true
+  },
+  "expected": false
+}

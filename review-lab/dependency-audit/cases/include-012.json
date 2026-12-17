@@ -1,0 +1,5 @@
+{
+  "range": ">=*",
+  "version": "0.2.4",
+  "expected": true
+}

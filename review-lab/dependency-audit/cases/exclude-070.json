@@ -1,0 +1,5 @@
+{
+  "range": "*",
+  "version": "not a version",
+  "expected": false
+}

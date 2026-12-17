@@ -1,0 +1,8 @@
+{
+  "range": "== 1.0.0 || foo",
+  "version": "2.0.0",
+  "options": {
+    "loose": true
+  },
+  "expected": false
+}

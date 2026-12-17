@@ -1,0 +1,5 @@
+{
+  "range": ">=0.2.3 || <0.0.1",
+  "version": "0.2.2",
+  "expected": false
+}

@@ -1,0 +1,8 @@
+{
+  "range": "1.1.x",
+  "version": "1.0.0-a",
+  "options": {
+    "includePrerelease": true
+  },
+  "expected": false
+}
