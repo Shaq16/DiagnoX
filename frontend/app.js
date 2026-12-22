@@ -502,18 +502,7 @@ function renderMarkdown(md) {
 }
 
 /* ---------------- init ---------------- */
-function initTheme() {
-  const saved = (() => { try { return localStorage.getItem("dx-theme"); } catch { return null; } })();
-  if (saved) document.documentElement.setAttribute("data-theme", saved);
-  $("#themeToggle").addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", cur);
-    try { localStorage.setItem("dx-theme", cur); } catch {}
-  });
-}
-
 function init() {
-  initTheme();
   document.querySelectorAll(".nav-item").forEach((b) => b.addEventListener("click", () => setView(b.dataset.view)));
   $("#quickScanBtn").addEventListener("click", () => setView("assess"));
   $("#drawerOverlay").addEventListener("click", closeDrawer);
